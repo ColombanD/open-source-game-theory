@@ -16,6 +16,7 @@ import ArithS.Cells.SelfDual
 import ArithS.Cells.TrollReduction
 import ArithS.Cells.ConReduction
 import ArithS.Cells.NestedReduction
+import ArithS.Cells.OffLadderReductions
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1208,6 +1209,51 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms hinge_reduces_to_bounded_consistency_DIMDID_vs_DupocBot
 #print axioms hinge_reduces_to_bounded_consistency_DupocBot_vs_DIMDID
 #print axioms hinge_reduces_to_literal_consistency_DupocBot_vs_CupodTrollBot
+
+-- THE SAME REDUCTION OFF THE LADDER (Cells/OffLadderReductions, 2026-11-24): the twelve hinges of the nine floors
+-- with JustBot, GuardianBot and WaryBot.
+#print axioms hinge_SV_described_eq
+#print axioms hinge_con_reduction_atom_vs_SV
+#print axioms hinge_con_reduction_negAtom_vs_SV
+#print axioms hinge_JustBot_described_eq
+#print axioms hinge_con_reduction_Just_vs_SV
+#print axioms hinge_con_reduction_Just_vs_SM
+#print axioms hinge_con_reduction_atom_vs_SM
+#print axioms hinge_con_reduction_negAtom_vs_SM
+#print axioms hinge_con_reduction_Just_vs_closed
+#print axioms hinge_reduces_to_bounded_consistency_DupocBot_vs_GuardianBot
+#print axioms hinge_reduces_to_bounded_consistency_CIMCIC_vs_GuardianBot
+#print axioms hinge_reduces_to_bounded_consistency_WaryBot_vs_DupocBot
+#print axioms hinge_reduces_to_bounded_consistency_DupocBot_vs_WaryBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_GuardianBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_WaryBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_CupodBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_CupodTrollBot
+#print axioms hinge_reduces_to_bounded_consistency_CupodBot_vs_JustBot
+#print axioms hinge_reduces_to_bounded_consistency_WaryBot_vs_JustBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_DBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_EBot
+-- … and the thirteen hinges of the ten floors with PrudentBot (described above `KP`).
+#print axioms prudence_found_of_prudent_C
+#print axioms prudence_con_reduction_vs_SV
+#print axioms hinge_con_reduction_of_prudence_vs_SV
+#print axioms hinge_con_reduction_Po_vs_SV
+#print axioms hinge_con_reduction_SV_vs_Prudent
+#print axioms exists_not_found_of_prudent_ne_C
+#print axioms exists_not_found_of_prudentT_ne_D
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_DupocBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_CIMCIC
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_GuardianBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_WaryBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_CupodBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_DIMDID
+#print axioms hinge_reduces_to_bounded_consistency_WaryBot_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_CupodBot_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_DIMDID_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_GuardianBot_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_EBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_PrudentBot
 
 -- THE SECOND REDUCTION (Cells/FloorReductions, 2026-11-05) — the hinge of Dupoc × EBot is inter-reducible with the
 -- SAME bounded-consistency instance as Dupoc × DBot (`σ_k` = Dupoc's guard against `.bot DefectBot`): EBot's cooperation

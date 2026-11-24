@@ -132,6 +132,7 @@ import ArithS.Cells.SelfDual
 import ArithS.Cells.TrollReduction
 import ArithS.Cells.ConReduction
 import ArithS.Cells.NestedReduction
+import ArithS.Cells.OffLadderReductions
 import ArithS.Cells.PrudentLoose
 import ArithS.Bridge.Neg
 import ArithS.Bridge.Agent
@@ -145,6 +146,7 @@ import ArithS.Outcome.Attr
 import ArithS.Outcome.Floor
 import ArithS.Outcome.Floors
 import ArithS.Outcome.Lint
+import ArithS.Outcome.NoShortCon
 import ArithS.Cells.RedCellEngine
 import ArithS.Outcome.Matrix.CIMCIC
 import ArithS.Outcome.Matrix.CooperateBot

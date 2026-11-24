@@ -19,6 +19,7 @@ import ArithS.Outcome.Matrix.PrudentBot
 import ArithS.Outcome.Matrix.TitForTatBot
 import ArithS.Outcome.Matrix.WaryBot
 import ArithS.Outcome.Floors
+import ArithS.Outcome.NoShortCon
 
 /-!
 # ArithS.Audit.Outcome — the census of the outcome layer
@@ -200,5 +201,38 @@ namespace ArithS
 #print axioms outcome_DIMDID_vs_DIMDID
 #print axioms outcome_DIMDID_vs_DupocBot_floor
 #print axioms outcome_DIMDID_vs_PrudentBot_floor
+
+-- ALL 28 FLOORS, CONDITIONAL ON ONE PROPOSITION (Outcome/NoShortCon, 2026-11-23/24): `NoShortCon` is a
+-- HYPOTHESIS of each theorem (open; never an axiom), so the three standard axioms are still all that is printed.
+#print axioms NoShortCon.hinge_not_found
+#print axioms noShortCon_DupocBot_vs_DBot
+#print axioms noShortCon_DupocBot_vs_EBot
+#print axioms noShortCon_DupocBot_vs_CupodTrollBot
+#print axioms noShortCon_CIMCIC_vs_DBot
+#print axioms noShortCon_CIMCIC_vs_EBot
+#print axioms noShortCon_CIMCIC_vs_CupodTrollBot
+#print axioms noShortCon_DupocTrollBot_vs_CIMCIC
+#print axioms noShortCon_CIMCIC_vs_CupodBot
+#print axioms noShortCon_DIMDID_vs_DupocBot
+#print axioms NoShortCon.two_hinges_not_found
+#print axioms noShortCon_JustBot_vs_DBot
+#print axioms noShortCon_JustBot_vs_EBot
+#print axioms noShortCon_JustBot_vs_CupodTrollBot
+#print axioms noShortCon_GuardianBot_vs_CIMCIC
+#print axioms noShortCon_GuardianBot_vs_DupocBot
+#print axioms noShortCon_GuardianBot_vs_JustBot
+#print axioms noShortCon_WaryBot_vs_DupocBot
+#print axioms noShortCon_WaryBot_vs_JustBot
+#print axioms noShortCon_JustBot_vs_CupodBot
+#print axioms noShortCon_PrudentBot_vs_DupocBot
+#print axioms noShortCon_PrudentBot_vs_PrudentBot
+#print axioms noShortCon_JustBot_vs_PrudentBot
+#print axioms noShortCon_CIMCIC_vs_PrudentBot
+#print axioms noShortCon_PrudentBot_vs_EBot
+#print axioms noShortCon_GuardianBot_vs_PrudentBot
+#print axioms noShortCon_WaryBot_vs_PrudentBot
+#print axioms noShortCon_CupodBot_vs_PrudentBot
+#print axioms noShortCon_PrudentBot_vs_CupodBot
+#print axioms noShortCon_DIMDID_vs_PrudentBot
 
 end ArithS
