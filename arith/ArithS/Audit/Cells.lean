@@ -17,6 +17,7 @@ import ArithS.Cells.TrollReduction
 import ArithS.Cells.ConReduction
 import ArithS.Cells.NestedReduction
 import ArithS.Cells.OffLadderReductions
+import ArithS.Cells.DupocDouble
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1377,5 +1378,24 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms outcomeAtA_transpose_of_transposableP
 #print axioms outcomeSpecA_transpose_of_transposableP
 #print axioms opposite_of_plays_transpose_of_transposableP
+
+
+-- TWO DIFFERENT BUDGETS (Cells/DupocDouble, 2026-11-27): DupocBot `k` × DupocBot `2k` = (C, C) and its
+-- transposition, by Löb at the smaller budget; the doubled description term and the two-searcher family.
+#print axioms termSubst_tower_dbl
+#print axioms hX_SVd
+#print axioms desc_SVd
+#print axioms descT_SVd
+#print axioms pQQ_boxes_V
+#print axioms loebSound_pQQ_of
+#print axioms guardCode_DuDb
+#print axioms guardCode_DbDu
+#print axioms guardCode_DuDbT
+#print axioms guardCode_DbDuT
+#print axioms DuDb_plays_V
+#print axioms loebSound_pDuDb
+#print axioms loeb_DupocBot_double_core
+#print axioms loeb_DupocBot_vs_DupocBot_double
+#print axioms loeb_CupodBot_vs_CupodBot_double
 
 end ArithS

@@ -20,6 +20,7 @@ import ArithS.Outcome.Matrix.TitForTatBot
 import ArithS.Outcome.Matrix.WaryBot
 import ArithS.Outcome.Floors
 import ArithS.Outcome.NoShortCon
+import ArithS.Outcome.Staggered
 
 /-!
 # ArithS.Audit.Outcome — the census of the outcome layer
@@ -234,5 +235,10 @@ namespace ArithS
 #print axioms noShortCon_CupodBot_vs_PrudentBot
 #print axioms noShortCon_PrudentBot_vs_CupodBot
 #print axioms noShortCon_DIMDID_vs_PrudentBot
+
+
+-- OUTCOMES AT TWO DIFFERENT BUDGETS (Outcome/Staggered, 2026-11-27): not cells, outside the census.
+#print axioms staggered_DupocBot_vs_DupocBot_double
+#print axioms staggered_CupodBot_vs_CupodBot_double
 
 end ArithS

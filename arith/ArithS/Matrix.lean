@@ -26,6 +26,7 @@ import ArithS.Cells.TrollReduction
 import ArithS.Cells.ConReduction
 import ArithS.Cells.NestedReduction
 import ArithS.Cells.OffLadderReductions
+import ArithS.Cells.DupocDouble
 import ArithS.Cells.FloorVerdicts
 import ArithS.Cells.JustSlot
 import ArithS.Cells.KhatCells
@@ -59,6 +60,7 @@ import ArithS.Outcome.Floor
 import ArithS.Outcome.Floors
 import ArithS.Outcome.Lint
 import ArithS.Outcome.NoShortCon
+import ArithS.Outcome.Staggered
 import ArithS.Tau.Spec
 import ArithS.Tau.Attr
 import ArithS.Tau.Columns
