@@ -26,6 +26,7 @@ import ArithS.Cells.DupocRegimes
 import ArithS.Cells.DupocCupodRegimes
 import ArithS.Cells.GuardLength
 import ArithS.Cells.DupocCupodFar
+import ArithS.Cells.DupocCupodReduction
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1511,5 +1512,24 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms dupocSees_of_tiny_cupod
 #print axioms far_DupocBot_vs_CupodBot_CC
 #print axioms far_DupocBot_vs_CupodBot_DD
+
+
+-- DUPOCBOT k × CUPODBOT m: THE HINGE IS BOUNDED CONSISTENCY AT THE OTHER BUDGET (Cells/DupocCupodReduction,
+-- 2026-12-02). Both directions, every pair of budgets, linear overhead in the two bit lengths; and one direction to
+-- literal consistency.
+#print axioms eval_box2_iff
+#print axioms guardCode_CD
+#print axioms guardCode_CDT
+#print axioms tact_qDC_imp_negTwin2
+#print axioms tact_conjTwin2_imp_qDC
+#print axioms exists_transfer2
+#print axioms negTwin2_true_iff
+#print axioms conjTwin2_true_iff
+#print axioms hinge_reduces_to_bounded_consistency_DupocBot_vs_CupodBot
+#print axioms bounded_consistency_reduces_to_hinge_DupocBot_vs_CupodBot
+#print axioms eval_con2_iff
+#print axioms tact_qDC_imp_con2
+#print axioms con2_true_iff
+#print axioms hinge_reduces_to_literal_consistency_DupocBot_vs_CupodBot
 
 end ArithS

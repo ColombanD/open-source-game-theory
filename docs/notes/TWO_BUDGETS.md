@@ -130,20 +130,47 @@ substitution; the description of a searcher writes its budget; a proof is at lea
 by completeness it is a theorem of `TAct`, uniformly in the two budgets (`tact_proves_pFar`). The big bot
 instantiates it at three numerals and cuts two numeral facts away, with the kit of §4.
 
-### 5.2 Not proved, and what it would take
+### 5.2 The hinge is bounded consistency at the other budget (2026-12-02)
+
+`Cells/DupocCupodReduction`, at EVERY pair of budgets, with ONE standard constant `C`:
+
+| Statement | Theorem |
+|---|---|
+| `DupocSees k m` ⇒ `TAct` proves within `k + C·(size k + size m + 1)` that Cupod's guard has no proof within `m` | `hinge_reduces_to_bounded_consistency_DupocBot_vs_CupodBot` |
+| a proof of that within `j`, with `j + C·(size k + size m + 1) ≤ k` ⇒ `DupocSees k m` | `bounded_consistency_reduces_to_hinge_DupocBot_vs_CupodBot` |
+| at ℕ that sentence says exactly `¬ CupodSees k m` | `negTwin2_true_iff`, `conjTwin2_true_iff` |
+| `DupocSees k m` ⇒ `TAct` proves `Con_TAct(m − C·(size k + size m + 1))` (no proof of `⊥`) within `k + D·(…)` | `hinge_reduces_to_literal_consistency_DupocBot_vs_CupodBot` |
+
+So, up to an additive `O(size k + size m)`: **`DupocBot k` sees through `CupodBot m` iff `TAct` proves, at length
+`k`, the consistency of length-`m` proofs for one sentence** (Cupod's guard). By the duality of §5.1 the other hinge
+is the same statement with `k` and `m` exchanged. The pair measures the proof length of bounded consistency.
+
+How: the evaluator's search clause holds in every model, so `TAct` proves uniformly in `k`, `m` that "Cupod
+cooperates" and "Cupod's guard is not found within `m`" are the same thing (`tact_qDC_imp_negTwin2`,
+`tact_conjTwin2_imp_qDC`; a τ-twin on the consistency side, because `TAct` cannot tell its two readings apart). The
+instance at two numerals costs a length linear in the two bit lengths (`exists_transfer2`). The box at the second
+budget is a formula (`box2`).
+
+The first two rows are an equivalence with the SENTENCE-SPECIFIC consistency statement. The fourth is one-directional:
+from literal consistency back to the hinge one would have to prove the guard's negation shortly, which is the
+other hinge.
+
+### 5.3 Not proved, and what it would take
 
 The expected picture (an analysis, not a theorem):
 
 | Budgets | Expected | Why | Status |
 |---|---|---|---|
 | `m ≤ size k` | (C, C) | symbol counting, certified by Dupoc | proved |
-| `size k < m ≪ k` | (C, C) | Dupoc proves "Cupod's search fails" by a short proof of consistency at level `m` | needs the polynomial UPPER bound on proofs of bounded consistency (Pudlák), not mechanized |
-| `m` comparable to `k` | (D, C) | neither can certify the other's failure | `m = k` proved; a band around it would follow from `NoShortCon` through `Cells/ConReduction` (not done); unconditionally out of reach |
+| `size k < m ≪ k` | (C, C) | Dupoc proves "Cupod's search fails" by a short proof of consistency at level `m` | by §5.2 this IS the polynomial UPPER bound on proofs of bounded consistency (Pudlák), for Cupod's guard; not mechanized |
+| `m` comparable to `k` | (D, C) | neither can certify the other's failure | `m = k` proved; see below |
 | `size m < k ≪ m` | (D, D) | mirror image | as the second row |
 | `k ≤ size m` | (D, D) | mirror image | proved |
 
-The two boundaries sit where one budget is just enough to prove the consistency of the other: the pair would
-measure the length of the shortest proof of bounded consistency. The statement to aim for is the reduction in both
-directions — `DupocSees k m` iff `TAct` proves `Con_TAct(m ∓ …)` within `k ± …` — the two-budget form of
-`Cells/FloorDichotomy` §5 (DupocBot × DBot). Not started.
+**The band `(D, C)` around `k = m` under `NoShortCon` is NOT drawn**, and not for lack of the reduction.
+`Outcome/NoShortCon` speaks of the one-variable sentence `conBelow C₀ C₁ (m)` and allows an overhead quadratic in
+`size m`. §5.2 produces `con2 C (m, k)`, a different sentence (its slack carries `size k`). Turning one into the other
+inside a proof needs `k ≤ m` between numerals, and the available proof of that is cubic. Two ways out, neither
+taken: a hypothesis stated for the two-budget sentence (a new named proposition), or a comparison prover of
+quadratic length.
 
