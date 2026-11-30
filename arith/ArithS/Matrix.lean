@@ -31,6 +31,7 @@ import ArithS.Cells.TwoBudget
 import ArithS.Cells.DupocTwoBudget
 import ArithS.Cells.WideBudget
 import ArithS.Cells.DupocWideBudget
+import ArithS.Cells.DupocRegimes
 import ArithS.Cells.FloorVerdicts
 import ArithS.Cells.JustSlot
 import ArithS.Cells.KhatCells

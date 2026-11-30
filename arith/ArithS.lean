@@ -140,6 +140,7 @@ import ArithS.Cells.TwoBudget
 import ArithS.Cells.DupocTwoBudget
 import ArithS.Cells.WideBudget
 import ArithS.Cells.DupocWideBudget
+import ArithS.Cells.DupocRegimes
 import ArithS.Cells.PrudentLoose
 import ArithS.Bridge.Neg
 import ArithS.Bridge.Agent

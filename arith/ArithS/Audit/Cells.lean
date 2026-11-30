@@ -22,6 +22,7 @@ import ArithS.Cells.TwoBudget
 import ArithS.Cells.DupocTwoBudget
 import ArithS.Cells.WideBudget
 import ArithS.Cells.DupocWideBudget
+import ArithS.Cells.DupocRegimes
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1463,5 +1464,19 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms loeb_DupocBot_wideBudget_core
 #print axioms loeb_DupocBot_vs_DupocBot_wideBudget
 #print axioms loeb_CupodBot_vs_CupodBot_wideBudget
+
+
+-- DUPOCBOT AT TWO BUDGETS, THE REST OF THE PICTURE (Cells/DupocRegimes, 2026-11-30): no Löb, no threshold. The
+-- dichotomy at every pair of budgets (found ⇒ (C, C), not found ⇒ (D, D); one hinge), and the far-apart regime
+-- `k ≤ size m` ⇒ (D, D) by symbol counting. CupodBot transposed.
+#print axioms size_canonical_le_formulaLenMeta_sentenceAtC_opp
+#print axioms oppSelf_guard_not_found_of_long
+#print axioms opp_plays_of_found
+#print axioms dich_DupocBot_twoBudgets
+#print axioms DupocBot_twoBudgets_never_mixed
+#print axioms dupocHinge_comm
+#print axioms far_DupocBot_twoBudgets
+#print axioms dich_CupodBot_twoBudgets
+#print axioms far_CupodBot_twoBudgets
 
 end ArithS

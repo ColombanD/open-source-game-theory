@@ -2,6 +2,7 @@ import ArithS.Outcome.Spec
 import ArithS.Cells.DupocDouble
 import ArithS.Cells.DupocTwoBudget
 import ArithS.Cells.DupocWideBudget
+import ArithS.Cells.DupocRegimes
 
 /-!
 # ArithS.Outcome.Staggered — outcomes at two DIFFERENT budgets (2026-11-27 … 2026-11-30)
@@ -24,6 +25,11 @@ census (`Outcome/Check.lean`) and the exporter ignore them. The ledger is unchan
   — budgets up to exponentially far apart (`f k = k²`, `k¹⁰⁰`, `2^⌊k^(1/5)⌋ − 1`, …). The factor-two window is
   contained in it for large `k`. `staggered_DupocBot_wide_vs_DupocBot` and `staggered_CupodBot_vs_CupodBot_wide`
   as above.
+
+* `staggered_DupocBot_vs_DupocBot_far`: `DupocBot k × DupocBot (f k) = (D, D)` at EVERY `k` (a UNIVERSAL
+  statement), for every stagger with `k ≤ size (f k)` — budgets too far apart for the small one to write its guard
+  (`f k = 2^k`). `staggered_CupodBot_vs_CupodBot_far`: the transposed pair, `(C, C)`. Between the wide window and
+  this regime the outcome is `(C, C)` or `(D, D)`, on one hinge (`Cells/DupocRegimes.dich_DupocBot_twoBudgets`).
 
 The mathematics is in `Cells/DupocDouble.lean` (Löb at the SMALLER budget, then monotonicity of the box) and,
 for the windows, in `Cells/TwoBudget.lean` and `Cells/WideBudget.lean` (the second budget universally quantified
@@ -100,5 +106,19 @@ theorem staggered_CupodBot_vs_CupodBot_wide (f : ℕ → ℕ) (hf : ∀ k, k ≤
     obtain ⟨k₀, h⟩ := loeb_CupodBot_vs_CupodBot_wideBudget
     exact ⟨k₀, fun k hk ↦ OutcomeAtA.of_evalGraph₂ (h k hk (f k) (hf k).1 (hf k).2).1
       (h k hk (f k) (hf k).1 (hf k).2).2⟩)
+
+/-- **`DupocBot k × DupocBot (f k) = (D, D)` in PA-`S'`**, at EVERY `k`, for every stagger with `k ≤ size (f k)`
+(`far_DupocBot_twoBudgets`, `Cells/DupocRegimes.lean`): the small searcher's guard is longer than its budget. -/
+theorem staggered_DupocBot_vs_DupocBot_far (f : ℕ → ℕ) (hf : ∀ k, k ≤ Nat.size (f k)) :
+    OutcomeSpecA .universal (bot DupocBot) (bot fun k ↦ DupocBot (f k)) (some (.D, .D)) :=
+  OutcomeSpecA.universal_of fun k ↦
+    OutcomeAtA.of_evalGraph₂ (far_DupocBot_twoBudgets k (f k) (hf k)).1 (far_DupocBot_twoBudgets k (f k) (hf k)).2
+
+/-- **`CupodBot k × CupodBot (f k) = (C, C)` in PA-`S'`**, at every `k`, for every stagger with
+`k ≤ size (f k)` (`far_CupodBot_twoBudgets`). -/
+theorem staggered_CupodBot_vs_CupodBot_far (f : ℕ → ℕ) (hf : ∀ k, k ≤ Nat.size (f k)) :
+    OutcomeSpecA .universal (bot CupodBot) (bot fun k ↦ CupodBot (f k)) (some (.C, .C)) :=
+  OutcomeSpecA.universal_of fun k ↦
+    OutcomeAtA.of_evalGraph₂ (far_CupodBot_twoBudgets k (f k) (hf k)).1 (far_CupodBot_twoBudgets k (f k) (hf k)).2
 
 end ArithS
