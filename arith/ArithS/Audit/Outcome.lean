@@ -241,4 +241,8 @@ namespace ArithS
 #print axioms staggered_DupocBot_vs_DupocBot_double
 #print axioms staggered_CupodBot_vs_CupodBot_double
 
+#print axioms staggered_DupocBot_vs_DupocBot_window
+#print axioms staggered_DupocBot_window_vs_DupocBot
+#print axioms staggered_CupodBot_vs_CupodBot_window
+
 end ArithS

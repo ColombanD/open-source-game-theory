@@ -18,6 +18,8 @@ import ArithS.Cells.ConReduction
 import ArithS.Cells.NestedReduction
 import ArithS.Cells.OffLadderReductions
 import ArithS.Cells.DupocDouble
+import ArithS.Cells.TwoBudget
+import ArithS.Cells.DupocTwoBudget
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1397,5 +1399,35 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms loeb_DupocBot_double_core
 #print axioms loeb_DupocBot_vs_DupocBot_double
 #print axioms loeb_CupodBot_vs_CupodBot_double
+
+
+-- TWO INDEPENDENT BUDGETS (Cells/TwoBudget + Cells/DupocTwoBudget, 2026-11-29): the second budget `m` is
+-- universally quantified INSIDE the family over the window `k ≤ m ≤ 2k`; Löb stays in the one variable `k`
+-- (`family_found_poly`, a polynomial slack), the bots instantiate the quantifier at `binNumeral m` and cut the
+-- window away by the short numeral comparisons of `Necessitation/NumSteps`. Necessitation is used unchanged.
+#print axioms instB_all
+#print axioms substs1_mid
+#print axioms termSubst_ren_one
+#print axioms termSubst_ren_zero
+#print axioms inst2_quote_wLo
+#print axioms inst2_quote_wHi
+#print axioms exists_window_proofs
+#print axioms window_box_V
+#print axioms exists_window_box
+#print axioms eval_pWin_iff
+#print axioms guardCode_qT2_eq_inst2
+#print axioms guardCode_qT2_swap_eq_inst2
+#print axioms eval_qT2_plays_opp_self
+#print axioms exists_fourBoxes
+#print axioms loebSoundPoly_pWW_of
+#print axioms found_pWW
+#print axioms guardCode_DuKM
+#print axioms guardCode_DuMK
+#print axioms guardCode_DuKMT
+#print axioms guardCode_DuMKT
+#print axioms DuKM_plays_V
+#print axioms loeb_DupocBot_twoBudget_core
+#print axioms loeb_DupocBot_vs_DupocBot_twoBudget
+#print axioms loeb_CupodBot_vs_CupodBot_twoBudget
 
 end ArithS

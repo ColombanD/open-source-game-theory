@@ -6,6 +6,8 @@ import ArithS.Agents.InstanceV
 import ArithS.Eval.Transparency
 import ArithS.Assembly.Cell
 import ArithS.Assembly.Family
+import ArithS.Assembly.FamilyPoly
+import ArithS.Assembly.NumeralCompare
 import ArithS.Assembly.Prep
 import ArithS.Assembly.Uniform
 import ArithS.Necessitation.Package

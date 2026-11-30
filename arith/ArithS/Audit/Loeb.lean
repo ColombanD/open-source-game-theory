@@ -1,4 +1,6 @@
 import ArithS.Assembly.Cell
+import ArithS.Assembly.FamilyPoly
+import ArithS.Assembly.NumeralCompare
 
 /-!
 # ArithS.Audit.Loeb — the axiom census of the arithmetized layer: Loeb
@@ -143,5 +145,19 @@ namespace ArithS
 #print axioms exists_psiF_instance_length
 #print axioms family_found
 #print axioms loebSound_pConj
+
+
+-- The family-parametric bounded Löb theorem with a POLYNOMIAL slack (Assembly/FamilyPoly, 2026-11-29):
+-- `LoebSoundPoly` (the premise with `a + S·(‖k‖ + 1)^e ≤ k`) and `family_found_poly`.
+#print axioms slack_fits_eventually
+#print axioms chain_free_VF
+#print axioms exists_chain_slack
+#print axioms psiF_true_poly
+#print axioms pblt_uniform_of_true
+#print axioms exists_psiF_instance_length_of_true
+#print axioms family_found_poly
+-- A true comparison of binary numerals has a short proof (Assembly/NumeralCompare, 2026-11-29).
+#print axioms lenBoxUnbounded_leFact
+#print axioms exists_leFact_proofs
 
 end ArithS

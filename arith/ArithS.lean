@@ -48,6 +48,8 @@ import ArithS.Agents.InstanceV
 import ArithS.Eval.Transparency
 import ArithS.Assembly.Prep
 import ArithS.Assembly.Family
+import ArithS.Assembly.FamilyPoly
+import ArithS.Assembly.NumeralCompare
 import ArithS.Assembly.Uniform
 import ArithS.Assembly.Cell
 import ArithS.Necessitation.Primitives
@@ -134,6 +136,8 @@ import ArithS.Cells.ConReduction
 import ArithS.Cells.NestedReduction
 import ArithS.Cells.OffLadderReductions
 import ArithS.Cells.DupocDouble
+import ArithS.Cells.TwoBudget
+import ArithS.Cells.DupocTwoBudget
 import ArithS.Cells.PrudentLoose
 import ArithS.Bridge.Neg
 import ArithS.Bridge.Agent

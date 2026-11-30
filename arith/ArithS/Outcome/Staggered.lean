@@ -1,8 +1,9 @@
 import ArithS.Outcome.Spec
 import ArithS.Cells.DupocDouble
+import ArithS.Cells.DupocTwoBudget
 
 /-!
-# ArithS.Outcome.Staggered — outcomes at two DIFFERENT budgets (2026-11-27)
+# ArithS.Outcome.Staggered — outcomes at two DIFFERENT budgets (2026-11-27, 2026-11-29)
 
 The matrix (`Outcome/Matrix/`) states every cell at one SHARED budget: both players are functions of the
 same `k`. `OutcomeSpecA` itself does not require that — `L R : ℕ → ℕ` are arbitrary budget-indexed codes — so
@@ -13,8 +14,13 @@ census (`Outcome/Check.lean`) and the exporter ignore them. The ledger is unchan
 
 * `staggered_DupocBot_vs_DupocBot_double`: `DupocBot k × DupocBot (2k) = (C, C)` for all large `k`.
 * `staggered_CupodBot_vs_CupodBot_double`: `CupodBot k × CupodBot (2k) = (D, D)` for all large `k`.
+* `staggered_DupocBot_vs_DupocBot_window`: `DupocBot k × DupocBot (f k) = (C, C)` for all large `k`, for EVERY
+  stagger `f` with `k ≤ f k ≤ 2k` — two independent budgets within a factor two (`f k = k + 1`, `k + 17`,
+  `2k − 1`, …; one threshold serves them all). `staggered_DupocBot_window_vs_DupocBot` is the same pair in the
+  other order, `staggered_CupodBot_vs_CupodBot_window` the transposed pair, `(D, D)`.
 
-The mathematics is in `Cells/DupocDouble.lean`: Löb at the SMALLER budget, then monotonicity of the box.
+The mathematics is in `Cells/DupocDouble.lean` (Löb at the SMALLER budget, then monotonicity of the box) and,
+for the window, in `Cells/TwoBudget.lean` (the second budget universally quantified inside the family).
 -/
 
 namespace ArithS
@@ -36,5 +42,31 @@ theorem staggered_CupodBot_vs_CupodBot_double :
   OutcomeSpecA.eventual_of (by
     obtain ⟨k₀, h⟩ := loeb_CupodBot_vs_CupodBot_double
     exact ⟨k₀, fun k hk ↦ OutcomeAtA.of_evalGraph₂ (h k hk).1 (h k hk).2⟩)
+
+/-- **`DupocBot k × DupocBot (f k) = (C, C)` in PA-`S'`**, for all large `k`, for every stagger with
+`k ≤ f k ≤ 2k`, unconditional (`loeb_DupocBot_vs_DupocBot_twoBudget`, `Cells/DupocTwoBudget.lean`). -/
+theorem staggered_DupocBot_vs_DupocBot_window (f : ℕ → ℕ) (hf : ∀ k, k ≤ f k ∧ f k ≤ 2 * k) :
+    OutcomeSpecA .eventual (bot DupocBot) (bot fun k ↦ DupocBot (f k)) (some (.C, .C)) :=
+  OutcomeSpecA.eventual_of (by
+    obtain ⟨k₀, h⟩ := loeb_DupocBot_vs_DupocBot_twoBudget
+    exact ⟨k₀, fun k hk ↦ OutcomeAtA.of_evalGraph₂ (h k hk (f k) (hf k).1 (hf k).2).1
+      (h k hk (f k) (hf k).1 (hf k).2).2⟩)
+
+/-- The same pair with the LARGER budget on the left. -/
+theorem staggered_DupocBot_window_vs_DupocBot (f : ℕ → ℕ) (hf : ∀ k, k ≤ f k ∧ f k ≤ 2 * k) :
+    OutcomeSpecA .eventual (bot fun k ↦ DupocBot (f k)) (bot DupocBot) (some (.C, .C)) :=
+  OutcomeSpecA.eventual_of (by
+    obtain ⟨k₀, h⟩ := loeb_DupocBot_vs_DupocBot_twoBudget
+    exact ⟨k₀, fun k hk ↦ OutcomeAtA.of_evalGraph₂ (h k hk (f k) (hf k).1 (hf k).2).2
+      (h k hk (f k) (hf k).1 (hf k).2).1⟩)
+
+/-- **`CupodBot k × CupodBot (f k) = (D, D)` in PA-`S'`**, for all large `k`, for every stagger with
+`k ≤ f k ≤ 2k` (the τ half of the same family). -/
+theorem staggered_CupodBot_vs_CupodBot_window (f : ℕ → ℕ) (hf : ∀ k, k ≤ f k ∧ f k ≤ 2 * k) :
+    OutcomeSpecA .eventual (bot CupodBot) (bot fun k ↦ CupodBot (f k)) (some (.D, .D)) :=
+  OutcomeSpecA.eventual_of (by
+    obtain ⟨k₀, h⟩ := loeb_CupodBot_vs_CupodBot_twoBudget
+    exact ⟨k₀, fun k hk ↦ OutcomeAtA.of_evalGraph₂ (h k hk (f k) (hf k).1 (hf k).2).1
+      (h k hk (f k) (hf k).1 (hf k).2).2⟩)
 
 end ArithS
