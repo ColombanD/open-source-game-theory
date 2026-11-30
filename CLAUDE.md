@@ -65,7 +65,7 @@ every `#print axioms` the build runs. `lake exe export_sprime_outcomes` writes
 | **Evaluator** | `Eval/{Fixpoint,Eval,EvalN,SimTest,Transparency,Det,TauCheck}` | `EvalGraph n me opp p a`: a Σ₁ fixpoint mirroring the engine's `eval` clause by clause (incl. `.tvote/.sys/.selfIdx`); `search` consults `LenBox TAct k (guardCodeB g me opp k)`; deterministic, fuel-monotone, in LOCKSTEP with the engine on search-free constructors. |
 | **PBLT** | `Loeb/{Diag,InstV,NumeralFacts}`, `Assembly/{Prep,Family,FamilyPoly,NumeralCompare,Cell,Uniform}`, `Necessitation/*` | The parametric diagonal lemma over `TAct`; Critch 2019's uniform proof of the parametric bounded Löb theorem, family-parametric (`LoebSound`, `family_found`; `LoebSoundOn`, `family_found_on` at an arbitrary eventually-available slack, 2026-11-30); its one hypothesis, bounded inner necessitation, is a THEOREM: `boundedInnerNec_sixteen` (U10, degree 16, ~96k generated lines — do not open; `Necessitation/Package.lean` is the statement) and `closedInnerNec_sixteen`. |
 | **Outcome** | `Outcome/{Spec,Attr,Floor,Floors,Lint,Check,Export,NoShortCon,NoShortConBand,Staggered}`, `Outcome/Matrix/<L>.lean` | The engine's vocabulary on codes: `OutcomeSpecA regime L R (some (a, b))`, `bot P`/`const P` = `progCode` of the engine's bots; ONE `@[outcomeA] theorem outcome_<L>_vs_<R>` per ledger cell, `@[floorA] … _floor` per floor. |
-| **Cells** | `Cells/*` (uniform methods by method, Löb by bot; `Cells/Common/` shared kits) | `RedCell`/`RedCellEngine` (every `k`, τ-symmetry + soundness, no Löb); `SearchFree` (transfer at the engine's fuel); `SoundnessCells` (guard false ⇒ else branch); `PositiveCells` (`TAct ⊢ ∀¹ q` by completeness); the Löb families (`DupocMirror`, `JustBot`, `DIMCID`, `CIMCIC`, `PrudentMirror`, `JustSlot`, `KhatCells`, `*Engine`, `DupocTrollBot`, `Dimdid`, `DimdidTroll`, `DupocTrollPrudent`); `FlipCells`/`DimcidFlips`/`CupodOBot` (the disagreements with the engine); `FloorDichotomy`/`FloorVerdicts` (the floors), `FloorReductions`/`TrollReduction`/`ConReduction`/`NestedReduction`/`OffLadderReductions` (their reductions to bounded consistency), `SelfDual` (DIMDID × CIMCIC by τ-symmetry); `DupocDouble`/`TwoBudget`/`DupocTwoBudget`/`WideBudget`/`DupocWideBudget`/`DupocRegimes`/`DupocCupodRegimes`/`GuardLength`/`DupocCupodFar`/`DupocCupodReduction`/`QuadCompare` (two DIFFERENT budgets, below); `Transposition` (`outcomeSpecA_transpose`, the general C/D transposition theorem on `fragP`; §7 the same through boxes, on `transposableP`: `outcomeAtA_transpose_of_transposableP`, `opposite_of_plays_transpose_of_transposableP`). |
+| **Cells** | `Cells/*` (uniform methods by method, Löb by bot; `Cells/Common/` shared kits) | `RedCell`/`RedCellEngine` (every `k`, τ-symmetry + soundness, no Löb); `SearchFree` (transfer at the engine's fuel); `SoundnessCells` (guard false ⇒ else branch); `PositiveCells` (`TAct ⊢ ∀¹ q` by completeness); the Löb families (`DupocMirror`, `JustBot`, `DIMCID`, `CIMCIC`, `PrudentMirror`, `JustSlot`, `KhatCells`, `*Engine`, `DupocTrollBot`, `Dimdid`, `DimdidTroll`, `DupocTrollPrudent`); `FlipCells`/`DimcidFlips`/`CupodOBot` (the disagreements with the engine); `FloorDichotomy`/`FloorVerdicts` (the floors), `FloorReductions`/`TrollReduction`/`ConReduction`/`NestedReduction`/`OffLadderReductions` (their reductions to bounded consistency), `SelfDual` (DIMDID × CIMCIC by τ-symmetry); `DupocDouble`/`TwoBudget`/`DupocTwoBudget`/`WideBudget`/`DupocWideBudget`/`DupocRegimes`/`DupocCupodRegimes`/`GuardLength`/`DupocCupodFar`/`DupocCupodReduction`/`QuadCompare`/`QuadLength`/`CubeBudget`/`DupocCubeBudget` (two DIFFERENT budgets, below); `Transposition` (`outcomeSpecA_transpose`, the general C/D transposition theorem on `fragP`; §7 the same through boxes, on `transposableP`: `outcomeAtA_transpose_of_transposableP`, `opposite_of_plays_transpose_of_transposableP`). |
 | **Tau** | `Tau/{Spec,Attr,Lint,Check,Columns,Described,Quine,ClosedProbe,…}`, `Tau/Rows/*`, `Tau/Entangled/*` | The 16 paper templates as `RowSpecA` rows + `FloorBitA` floor bits; `.sys` only for ENTANGLED pairs (both self-probe); `#check_tau_rowsA strict`. |
 | **Frozen / estimates** | `Bridge/{Agent,AgentConverse,Inst,Neg}`, `Eval/Det`, `Agents/Fit*`, `Length/Proper`, `Box/ProperBound` | `Bridge/` is what remains of the T2 rule bridge `S → S'` (shown IMPOSSIBLE at polynomial budgets, `MERGE_CROSSROAD.md`; the bridge proper was deleted 2026-10-29, `ARITH_DEAD_CODE_AUDIT.md` §9): the evaluation-certificate kit the cells use (`properPlayer_*`, `inst` and its simp set, `outcome_eq_some_iff`, the size arithmetic of `FitBox`/`NeverFits`). Plus the numeric estimates. |
 
@@ -83,27 +83,29 @@ self-dual bits `dimdid × cimcic` are FLOOR bits in `S'` though the base cell is
 one `.sys`).
 
 **Two budgets (2026-11-29/30; not cells, the ledger is unchanged).** `DupocBot k × DupocBot m = (C, C)` for all
-large `k` and EVERY `m ≥ k` with `(size m)⁵ ≤ k` — budgets up to about `2^(k^(1/5))` apart, one threshold for all
-(`Cells/DupocWideBudget.loeb_DupocBot_vs_DupocBot_wideBudget`; on the template,
-`Outcome/Staggered.staggered_DupocBot_vs_DupocBot_wide` for any stagger in the window), with the transposed
+large `k` and EVERY `m ≥ k` with `(size m)³ ≤ k` — budgets up to about `2^(k^(1/3))` apart, one threshold for all
+(`Cells/DupocCubeBudget.loeb_DupocBot_vs_DupocBot_cubeBudget`; on the template,
+`Outcome/Staggered.staggered_DupocBot_vs_DupocBot_cube` for any stagger in the window), with the transposed
 `CupodBot` pair `(D, D)`. Löb stays in ONE variable: the second budget is universally quantified INSIDE the family,
 each searcher instantiates it at its own numeral and cuts the window away by short proofs of closed numeral facts
 (`Assembly/NumeralCompare`: `≤`, bit length, products — the provers of `Necessitation/Num*`). Necessitation is
-untouched; a two-variable Löb theorem would need a new pin. Three steps, each kept: `Cells/DupocDouble` (`m = 2k`,
+untouched; a two-variable Löb theorem would need a new pin. Four steps, each kept: `Cells/DupocDouble` (`m = 2k`,
 the numeral of `2k` is a term in the numeral of `k`); `Cells/TwoBudget` + `DupocTwoBudget` (`k ≤ m ≤ 2k`, both edges
 comparisons of numerals, slack polynomial in `‖k‖`: `family_found_poly`); `Cells/WideBudget` + `DupocWideBudget`
-(the window spelled out as six facts between quantified auxiliary VALUES `l = ‖m‖, l², l⁴, l⁵`, slack HALF the
-budget: `family_found_on` at `HalfFits`). The fifth power is the cost's degree plus one: the cost `S·(‖m‖ + 2)⁴`
-carries a constant the window cannot mention. The rest of the picture needs no Löb and no threshold
+(the window `(size m)⁵ ≤ k` spelled out as six facts between quantified auxiliary VALUES `l = ‖m‖, l², l⁴, l⁵`, slack
+HALF the budget: `family_found_on` at `HalfFits`); `Cells/CubeBudget` + `DupocCubeBudget` (the same device at
+`l, l², l³`, with the facts made cheap: comparison and bit length QUADRATIC — `Cells/QuadCompare`,
+`Cells/QuadLength` — and the products bounded at their own scale). The power is the cost's degree plus one: the cost
+`S·(‖m‖ + 2)²` carries a constant the window cannot mention; the square is the floor of bit recursion. The rest of the picture needs no Löb and no threshold
 (`Cells/DupocRegimes`): at EVERY pair of budgets the outcome is `(C, C)` or `(D, D)`, on ONE hinge — `DupocBot k`
 finds its guard within `k` (`dich_DupocBot_twoBudgets`, `dupocHinge_comm`) — and it is `(D, D)` whenever
 `k ≤ size m` (`far_DupocBot_twoBudgets`: the guard writes the numeral of `m` and does not fit). OPEN, and of a
-different kind: the hinge between `(size m)⁵ ≤ k` and `k ≤ size m`. `(C, C)` there is a proof to exhibit (shorter
-numeral proofs narrow the gap, down to about `(size m)² ≲ k`: the bit recursion is at least quadratic); `(D, D)`
+different kind: the hinge between `(size m)³ ≤ k` and `k ≤ size m`. `(C, C)` there is a proof to exhibit (explicit
+constants would reach about `(size m)² ≲ k`, no further: the bit recursion is at least quadratic); `(D, D)`
 there is a lower bound on proof length beyond the length of the sentence, no method known. NOT a floor hinge, though
 it has the form: a floor guard is TRUE whatever the hinge and finding it certifies a FAILED search (bounded
 consistency, Gödelian); this guard is true IFF found (a Henkin sentence, the shortest proof of a LÖBIAN fixed point),
-and `NoShortCon` says nothing about it. The kit is generic in the two guards (`found_pWide`); only DupocBot/CupodBot are instantiated.
+and `NoShortCon` says nothing about it. The kit is generic in the two guards (`found_pWide`, `found_pCube`); only DupocBot/CupodBot are instantiated.
 
 **The red cell at two budgets (2026-11-30; not cells).** `DupocBot k × CupodBot m` is GÖDELIAN, not Löbian: each
 guard says that the other's search FAILS. At every pair (`Cells/DupocCupodRegimes`): three cases on two hinges that

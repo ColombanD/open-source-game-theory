@@ -31,6 +31,10 @@ The base cases of the QUADRATIC comparison of `Cells/QuadCompare` (2026-11-30): 
     exists_small_proofs : ∃ S, ∀ V a b s, 1 ≤ s → a ≤ 1 → ‖b‖ ≤ s →
                             (a ≤ b → □_{S·s²} (binNumeral a ≤ binNumeral b)) ∧
                             (a < b → □_{S·s²} (binNumeral a < binNumeral b)).
+
+And the successor of a numeral, for the QUADRATIC length proof of `Cells/QuadLength` (`NumSteps.succCode`):
+
+    exists_succFact_proofs : ∃ S, ∀ V z s, 1 ≤ s → ‖z + 1‖ ≤ s → □_{S·s²} (binNumeral z + 1 = binNumeral (z + 1)).
 -/
 
 namespace ArithS
@@ -293,5 +297,47 @@ theorem exists_small_proofs :
   obtain ⟨tbl, htbl⟩ := htab V
   exact ⟨fun hab ↦ lenBoxUnbounded_mono_V (hS V s hs) (lenBoxUnbounded_leFact_small htbl ha hab hb),
     fun hab ↦ lenBoxUnbounded_mono_V (hS V s hs) (lenBoxUnbounded_ltFact_small htbl ha hab hb hs)⟩
+
+/-! ### The successor of a numeral -/
+
+/-- The cost of the successor fact of a numeral with `‖z + 1‖ ≤ s` (`NumSteps.succCode`): quadratic in `s`. -/
+noncomputable def succCost (N B s : V) : V := (s + 1) * nodeCost N B (6 * s + 3)
+
+/-- **`binNumeral z + 1 = binNumeral (z + 1)` has a short proof**, in every model. -/
+theorem lenBoxUnbounded_succFact {tbl N B : V} (htbl : NumTableOK tbl N B) {z s : V} (hz : ‖z + 1‖ ≤ s) :
+    LenBoxUnbounded TAct (succCost N B s) (succFact z) := by
+  refine ⟨succCode tbl z, ?_, ?_⟩
+  · unfold Proof
+    rw [singleton_eq_insert]
+    exact succCode_proof htbl z
+  · refine le_trans (proofLen_succCode_le htbl z) ?_
+    have hz' : ‖z‖ ≤ s := le_trans (length_monotone le_self_add) hz
+    unfold succCost
+    exact mul_le_mul (add_le_add hz' le_rfl) (nodeCost_mono (by gcongr)) zero_le zero_le
+
+theorem succCost_PLE (N B : ℕ) :
+    ∃ S : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (s : V), 1 ≤ s →
+      PLE s (succCost (N : V) (B : V) s) S 2 :=
+  ⟨_, fun V _ _ s hs ↦
+    have hv : PLE s s 1 1 := PLE.var
+    have h1 : PLE s (s + 1) (1 + 1) 1 := hv.add (PLE.mono hs PLE.one le_rfl (Nat.zero_le 1))
+    have hE : PLE s (6 * s + 3) (6 * 1 + 3) 1 :=
+      (PLE.mono hs (PLE.mul (PLE.literal 6) hv) le_rfl (by omega)).add
+        (PLE.mono hs (PLE.literal 3) le_rfl (Nat.zero_le 1))
+    have hnc : PLE s (nodeCost (N : V) (B : V) (6 * s + 3)) (N + 800 * (B * (6 * 1 + 3))) 1 :=
+      (PLE.mono hs (PLE.const N) le_rfl (Nat.zero_le 1)).add
+        (PLE.mono hs (PLE.mul (PLE.literal 800) (PLE.mono hs (PLE.mul (PLE.const B) hE) le_rfl (by omega : 0 + 1 ≤ 1)))
+          le_rfl (by omega))
+    PLE.mono hs (h1.mul hnc) le_rfl (by omega)⟩
+
+/-- **The successor fact of a numeral has a proof quadratic in its bit length**, with ONE standard constant. -/
+theorem exists_succFact_proofs :
+    ∃ S : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (z s : V), 1 ≤ s → ‖z + 1‖ ≤ s →
+      LenBoxUnbounded TAct ((S : V) * s ^ 2) (succFact z) := by
+  obtain ⟨N, B, htab⟩ := exists_numTable
+  obtain ⟨S, hS⟩ := succCost_PLE N B
+  refine ⟨S, fun V _ _ z s hs hz ↦ ?_⟩
+  obtain ⟨tbl, htbl⟩ := htab V
+  exact lenBoxUnbounded_mono_V (hS V s hs) (lenBoxUnbounded_succFact htbl hz)
 
 end ArithS

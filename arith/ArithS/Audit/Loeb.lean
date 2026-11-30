@@ -171,5 +171,8 @@ namespace ArithS
 #print axioms lenBoxUnbounded_leFact_small
 #print axioms lenBoxUnbounded_ltFact_small
 #print axioms exists_small_proofs
+-- The successor of a numeral, for the quadratic length proof (`Cells/QuadLength`, 2026-11-30).
+#print axioms lenBoxUnbounded_succFact
+#print axioms exists_succFact_proofs
 
 end ArithS

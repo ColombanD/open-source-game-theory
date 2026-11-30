@@ -28,6 +28,7 @@ import ArithS.Cells.GuardLength
 import ArithS.Cells.DupocCupodFar
 import ArithS.Cells.DupocCupodReduction
 import ArithS.Cells.QuadCompare
+import ArithS.Cells.DupocCubeBudget
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1549,5 +1550,35 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms cmp_quad_aux
 #print axioms exists_cmp_quad
 #print axioms exists_leFact_proofs_quad
+
+
+-- THE BIT LENGTH OF A NUMERAL HAS A QUADRATIC PROOF (Cells/QuadLength, 2026-11-30): two three-variable rows by
+-- completeness, the successor of the length numeral as a closed fact of its own.
+#print axioms termSubst_renN_numVec
+#print axioms tact_lenRow
+#print axioms row_lenE
+#print axioms row_lenO
+#print axioms exists_inst_step_lin
+#print axioms exists_mp_step_lin
+#print axioms exists_inst3
+#print axioms exists_len_step
+#print axioms exists_len_steps
+#print axioms len_quad_aux
+#print axioms exists_lengthFact_proofs_quad
+
+-- THE CUBE WINDOW `‖m‖³ ≤ k` (Cells/CubeBudget, Cells/DupocCubeBudget, 2026-11-30): the wide window with the
+-- quadratic comparison, the quadratic length proof and the products bounded at their own scale.
+#print axioms length_mul_le
+#print axioms cube_scale_pow
+#print axioms exists_cube_box
+#print axioms eval_pCube_iff
+#print axioms exists_fourBoxesCube
+#print axioms cube_cost_le
+#print axioms fourBoxesCube_lenBox
+#print axioms loebSoundOn_pCube_of
+#print axioms found_pCube
+#print axioms loeb_DupocBot_cubeBudget_core
+#print axioms loeb_DupocBot_vs_DupocBot_cubeBudget
+#print axioms loeb_CupodBot_vs_CupodBot_cubeBudget
 
 end ArithS
