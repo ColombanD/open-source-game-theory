@@ -20,6 +20,8 @@ import ArithS.Cells.OffLadderReductions
 import ArithS.Cells.DupocDouble
 import ArithS.Cells.TwoBudget
 import ArithS.Cells.DupocTwoBudget
+import ArithS.Cells.WideBudget
+import ArithS.Cells.DupocWideBudget
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1429,5 +1431,37 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms loeb_DupocBot_twoBudget_core
 #print axioms loeb_DupocBot_vs_DupocBot_twoBudget
 #print axioms loeb_CupodBot_vs_CupodBot_twoBudget
+
+
+-- THE WIDE TWO-BUDGET WINDOW (Cells/WideBudget + Cells/DupocWideBudget, 2026-11-30): `k ≤ m` and `‖m‖⁵ ≤ k`.
+-- The family quantifies `m` and four auxiliary values and spells the window out as six closed numeral facts
+-- (≤, bit length, three products), each of the shape the provers of `Assembly/NumeralCompare` deliver; the
+-- Löb premise is taken at half the budget (`HalfFits`). Necessitation is used unchanged.
+#print axioms subst_numVec_all
+#print axioms substs1_numVec
+#print axioms inst_step
+#print axioms subst_quote_fact2S
+#print axioms termSubst_bvar_numVec
+#print axioms termSubst_mulVarT_numVec
+#print axioms exists_inst_step
+#print axioms exists_mp_step
+#print axioms inst_wA1
+#print axioms inst_wA2
+#print axioms inst_wA3
+#print axioms inst_wA4
+#print axioms inst_wA5
+#print axioms inst_wA6
+#print axioms inst_wR
+#print axioms exists_wide_box
+#print axioms eval_pWide_iff
+#print axioms lMap_swap_pWide
+#print axioms exists_fourBoxesWide
+#print axioms wide_cost_le
+#print axioms fourBoxesWide_lenBox
+#print axioms loebSoundOn_pWide_of
+#print axioms found_pWide
+#print axioms loeb_DupocBot_wideBudget_core
+#print axioms loeb_DupocBot_vs_DupocBot_wideBudget
+#print axioms loeb_CupodBot_vs_CupodBot_wideBudget
 
 end ArithS

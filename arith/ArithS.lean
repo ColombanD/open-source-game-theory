@@ -138,6 +138,8 @@ import ArithS.Cells.OffLadderReductions
 import ArithS.Cells.DupocDouble
 import ArithS.Cells.TwoBudget
 import ArithS.Cells.DupocTwoBudget
+import ArithS.Cells.WideBudget
+import ArithS.Cells.DupocWideBudget
 import ArithS.Cells.PrudentLoose
 import ArithS.Bridge.Neg
 import ArithS.Bridge.Agent

@@ -1,8 +1,9 @@
 import ArithS.Assembly.Family
-import ArithS.Necessitation.NumSteps
+import ArithS.Necessitation.NumLength
+import ArithS.Necessitation.NumMul
 
 /-!
-# ArithS.Assembly.NumeralCompare — a true comparison of binary numerals has a short proof (2026-11-29)
+# ArithS.Assembly.NumeralCompare — true closed facts between binary numerals have short proofs (2026-11-29)
 
 The STATEMENT the results tier needs from the numeral provers of `Necessitation/NumSteps` (the bit recursion
 bounded inner necessitation is built on), with the construction left behind — the discipline of
@@ -15,6 +16,14 @@ length of `b`:
 The consumer is `Cells/TwoBudget`: a searcher at budget `k` facing one at budget `m` discharges the window
 `k ≤ m ≤ 2k` of the two-budget family with two such proofs. The constant is EXISTENTIAL (it carries the
 library table's `(N, B)`).
+
+The WIDE window of `Cells/WideBudget` (`‖m‖⁵ ≤ k`) also needs the bit length and products, from
+`Necessitation/NumLength` and `Necessitation/NumMul` — the provers that compute the budget `‖k‖³` inside
+necessitation:
+
+    exists_lengthFact_proofs : ∃ S, ∀ V m s, 1 ≤ s → ‖m‖ ≤ s → □_{S·s³} (binNumeral ‖m‖ = ‖binNumeral m‖)
+    exists_mulFact_proofs    : ∃ S, ∀ V x y s, 1 ≤ s → ‖y‖ + 1 ≤ s → ‖x·y + x + y‖ ≤ s →
+                                 □_{S·s⁴} (binNumeral x · binNumeral y = binNumeral (x·y)).
 -/
 
 namespace ArithS
@@ -78,5 +87,103 @@ theorem exists_leFact_proofs :
   refine ⟨S, fun V _ _ a b s hs hab hb ↦ ?_⟩
   obtain ⟨tbl, htbl⟩ := htab V
   exact lenBoxUnbounded_mono_V (hS V s hs) (lenBoxUnbounded_leFact htbl hab hb)
+
+/-! ### The bit length -/
+
+/-- The cost of the length fact of a numeral of bit length `≤ s` (`NumLength.lengthEqBound`): cubic in `s`. -/
+noncomputable def lenCost (N B N' B' s : V) : V :=
+  (s + 1) * (nodeCost N' B' (12 * s + 3) + (2 * s + 7) * nodeCost N B (12 * s + 3)
+    + (s + 1) * nodeCost N B (12 * s + 3))
+
+/-- **The length fact `binNumeral ‖m‖ = ‖binNumeral m‖` has a short proof**, in every model. -/
+theorem lenBoxUnbounded_lengthFact {tbl N B tblL N' B' : V} (htbl : NumTableOK tbl N B)
+    (htblL : LenTableOK tblL N' B') {m s : V} (hm : ‖m‖ ≤ s) :
+    LenBoxUnbounded TAct (lenCost N B N' B' s) (lengthFact (binNumeral ‖m‖) (binNumeral m)) := by
+  refine ⟨lengthEqCode tblL tbl m, ?_, ?_⟩
+  · unfold Proof
+    rw [singleton_eq_insert]
+    exact lengthEqCode_proof htbl htblL m
+  · refine le_trans (proofLen_lengthEqCode_le htbl htblL m) ?_
+    unfold lengthEqBound nodeCap ltCap lenCost nodeCost
+    gcongr
+
+theorem lenCost_PLE (N B N' B' : ℕ) :
+    ∃ S : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (s : V), 1 ≤ s →
+      PLE s (lenCost (N : V) (B : V) (N' : V) (B' : V) s) S 3 :=
+  ⟨_, fun V _ _ s hs ↦
+    have hv : PLE s s 1 1 := PLE.var
+    have h1 : PLE s (s + 1) (1 + 1) 1 := hv.add (PLE.mono hs PLE.one le_rfl (Nat.zero_le 1))
+    have h27 : PLE s (2 * s + 7) (2 * 1 + 7) 1 :=
+      (PLE.mono hs (PLE.mul (PLE.literal 2) hv) le_rfl (by omega)).add
+        (PLE.mono hs (PLE.literal 7) le_rfl (Nat.zero_le 1))
+    have hE : PLE s (12 * s + 3) (12 * 1 + 3) 1 :=
+      (PLE.mono hs (PLE.mul (PLE.literal 12) hv) le_rfl (by omega)).add
+        (PLE.mono hs (PLE.literal 3) le_rfl (Nat.zero_le 1))
+    have nc : ∀ N B : ℕ, PLE s (nodeCost (N : V) (B : V) (12 * s + 3)) (N + 800 * (B * (12 * 1 + 3))) 1 :=
+      fun N B ↦ (PLE.mono hs (PLE.const N) le_rfl (Nat.zero_le 1)).add
+        (PLE.mono hs (PLE.mul (PLE.literal 800) (PLE.mono hs (PLE.mul (PLE.const B) hE) le_rfl (by omega : 0 + 1 ≤ 1)))
+          le_rfl (by omega))
+    PLE.mono hs (h1.mul (((PLE.mono hs (nc N' B') le_rfl (by omega : 1 ≤ 2)).add
+      (PLE.mono hs (h27.mul (nc N B)) le_rfl (by omega))).add
+      (PLE.mono hs (h1.mul (nc N B)) le_rfl (by omega)))) le_rfl (by omega)⟩
+
+/-- **The length fact has a proof cubic in the bit length**, with ONE standard constant for every model. -/
+theorem exists_lengthFact_proofs :
+    ∃ S : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (m s : V), 1 ≤ s → ‖m‖ ≤ s →
+      LenBoxUnbounded TAct ((S : V) * s ^ 3) (lengthFact (binNumeral ‖m‖) (binNumeral m)) := by
+  obtain ⟨N, B, htab⟩ := exists_numTable
+  obtain ⟨N', B', htabL⟩ := exists_lenTable
+  obtain ⟨S, hS⟩ := lenCost_PLE N B N' B'
+  refine ⟨S, fun V _ _ m s hs hm ↦ ?_⟩
+  obtain ⟨tbl, htbl⟩ := htab V
+  obtain ⟨tblL, htblL⟩ := htabL V
+  exact lenBoxUnbounded_mono_V (hS V s hs) (lenBoxUnbounded_lengthFact htbl htblL hm)
+
+/-! ### Products -/
+
+/-- The cost of a product fact (`NumMul.mulEqBound`), in a scale `s` above the bit lengths: quartic in `s`. -/
+noncomputable def mulCost (N B N' B' s : V) : V :=
+  s * (nodeCost N' B' (12 * s + 3) + (s + 1) * (s + 2) * nodeCost N B (12 * s + 3))
+
+/-- **The product fact `binNumeral x · binNumeral y = binNumeral (x·y)` has a short proof**, in every model. -/
+theorem lenBoxUnbounded_mulFact {tbl N B tblM N' B' : V} (htbl : NumTableOK tbl N B)
+    (htblM : MulTableOK tblM N' B') {x y s : V} (hy : ‖y‖ + 1 ≤ s) (hxy : ‖x * y + x + y‖ ≤ s) :
+    LenBoxUnbounded TAct (mulCost N B N' B' s) (mulFact x y) := by
+  refine ⟨mulEqCode tblM tbl x y, ?_, ?_⟩
+  · unfold Proof
+    rw [singleton_eq_insert]
+    exact mulEqCode_proof htbl htblM x y
+  · refine le_trans (proofLen_mulEqCode_le htbl htblM x y) ?_
+    unfold mulEqBound mulNodeCap mulCost nodeCost
+    gcongr
+
+theorem mulCost_PLE (N B N' B' : ℕ) :
+    ∃ S : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (s : V), 1 ≤ s →
+      PLE s (mulCost (N : V) (B : V) (N' : V) (B' : V) s) S 4 :=
+  ⟨_, fun V _ _ s hs ↦
+    have hv : PLE s s 1 1 := PLE.var
+    have h1 : PLE s (s + 1) (1 + 1) 1 := hv.add (PLE.mono hs PLE.one le_rfl (Nat.zero_le 1))
+    have h2 : PLE s (s + 2) (1 + 2) 1 := hv.add (PLE.mono hs (PLE.literal 2) le_rfl (Nat.zero_le 1))
+    have hE : PLE s (12 * s + 3) (12 * 1 + 3) 1 :=
+      (PLE.mono hs (PLE.mul (PLE.literal 12) hv) le_rfl (by omega)).add
+        (PLE.mono hs (PLE.literal 3) le_rfl (Nat.zero_le 1))
+    have nc : ∀ N B : ℕ, PLE s (nodeCost (N : V) (B : V) (12 * s + 3)) (N + 800 * (B * (12 * 1 + 3))) 1 :=
+      fun N B ↦ (PLE.mono hs (PLE.const N) le_rfl (Nat.zero_le 1)).add
+        (PLE.mono hs (PLE.mul (PLE.literal 800) (PLE.mono hs (PLE.mul (PLE.const B) hE) le_rfl (by omega : 0 + 1 ≤ 1)))
+          le_rfl (by omega))
+    PLE.mono hs (hv.mul ((PLE.mono hs (nc N' B') le_rfl (by omega : 1 ≤ 3)).add
+      (PLE.mono hs ((h1.mul h2).mul (nc N B)) le_rfl (by omega)))) le_rfl (by omega)⟩
+
+/-- **A product fact has a proof quartic in the scale**, with ONE standard constant for every model. -/
+theorem exists_mulFact_proofs :
+    ∃ S : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (x y s : V), 1 ≤ s → ‖y‖ + 1 ≤ s →
+      ‖x * y + x + y‖ ≤ s → LenBoxUnbounded TAct ((S : V) * s ^ 4) (mulFact x y) := by
+  obtain ⟨N, B, htab⟩ := exists_numTable
+  obtain ⟨N', B', htabM⟩ := exists_mulTable
+  obtain ⟨S, hS⟩ := mulCost_PLE N B N' B'
+  refine ⟨S, fun V _ _ x y s hs hy hxy ↦ ?_⟩
+  obtain ⟨tbl, htbl⟩ := htab V
+  obtain ⟨tblM, htblM⟩ := htabM V
+  exact lenBoxUnbounded_mono_V (hS V s hs) (lenBoxUnbounded_mulFact htbl htblM hy hxy)
 
 end ArithS

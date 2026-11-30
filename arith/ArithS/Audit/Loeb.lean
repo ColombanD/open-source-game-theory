@@ -156,8 +156,16 @@ namespace ArithS
 #print axioms pblt_uniform_of_true
 #print axioms exists_psiF_instance_length_of_true
 #print axioms family_found_poly
+#print axioms exists_chain_on
+#print axioms psiF_true_on
+#print axioms family_found_on
+#print axioms eventuallyFits_half
 -- A true comparison of binary numerals has a short proof (Assembly/NumeralCompare, 2026-11-29).
 #print axioms lenBoxUnbounded_leFact
 #print axioms exists_leFact_proofs
+#print axioms lenBoxUnbounded_lengthFact
+#print axioms exists_lengthFact_proofs
+#print axioms lenBoxUnbounded_mulFact
+#print axioms exists_mulFact_proofs
 
 end ArithS

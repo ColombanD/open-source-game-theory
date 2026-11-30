@@ -16,12 +16,17 @@ is eventually below `k` (`poly_size_le_eventually`).
    `V = ℕ` too — never restate it there) and `slack_fits_eventually`.
 2. `chain_free_VF`: the chain of `Family.chain_core_VF` with no budget hypothesis — the proof it builds, and the
    bound `chainBoundF p 0 0 …` on its length.
-3. `LoebSoundPoly p S e`, the Löb premise with the polynomial slack, and `exists_chain_slack` (the chain lands
-   with the slack to spare, for all large `k`, in every model).
-4. `psiF_true_poly`, then the meta closure and the uniform theorem re-drawn from the TRUTH of `psiF p` alone
-   (`pblt_uniform_of_true`, `exists_psiF_instance_length_of_true` — `Family.pblt_uniformF` and
-   `Family.exists_psiF_instance_length` with their one use of `LoebSound` abstracted), and
-   **`family_found_poly`**.
+3. The Löb premise at an ARBITRARY slack: `SlackPred`, `EventuallyFits F` (the slack is available below every
+   polynomial proof length, for large `k` — all the argument asks), `LoebSoundOn p F`, `exists_chain_on`,
+   `psiF_true_on`.
+4. The meta closure and the uniform theorem re-drawn from the TRUTH of `psiF p` alone (`pblt_uniform_of_true`,
+   `exists_psiF_instance_length_of_true` — `Family.pblt_uniformF` and `Family.exists_psiF_instance_length` with
+   their one use of `LoebSound` abstracted).
+5. **`family_found_on`**: the family's box, found with the slack to spare.
+6. The two slacks in use: polynomial in the bit length (`LoebSoundPoly`, `family_found_poly` — the factor-two
+   window of `Cells/TwoBudget`) and HALF THE BUDGET above a threshold on the bit length (`HalfFits`,
+   `eventuallyFits_half` — the wide window of `Cells/WideBudget`, whose cost is polynomial in the bit length of
+   the SECOND budget, far above `‖k‖`).
 -/
 
 namespace ArithS
@@ -100,30 +105,41 @@ theorem chain_free_VF (p : Semisentence LAct 1) {d Cψ : ℕ} (hnec : NecAtF p d
 
 end chain
 
-/-! ### 3. The Löb premise with a polynomial slack -/
+/-! ### 3. The Löb premise at an arbitrary slack -/
 
 section premise
 
-/-- **The bounded Löb premise of a family with a POLYNOMIAL slack**: in every model of `𝗣𝗔`, a `TAct`-proof code
-of the `k`-instance of `p` of length `a` with `a + S·(‖k‖ + 1)^e ≤ k` makes `p(k)` TRUE in both standard readings.
-`Family.LoebSound` is the same statement with the slack `S₀ + S₁·|p(k)|`. -/
-def LoebSoundPoly (p : Semisentence LAct 1) (S e : ℕ) : Prop :=
+/-- **A slack predicate**: `F V k a` says that a proof of length `a` leaves enough room below the budget `k`,
+uniformly over the models. -/
+abbrev SlackPred := ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁], V → V → Prop
+
+/-- **The slack is eventually available below every polynomial proof length**: whatever `C`, `M`, a proof of
+length `≤ C·‖k‖^M` fits, for every `k` above a standard threshold, in every model. This is ALL the Löb argument
+asks of a slack — the chain's proof is polynomial in the bit length. -/
+def EventuallyFits (F : SlackPred) : Prop :=
+  ∀ C M : ℕ, ∃ kHat : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (k a : V),
+    (kHat : V) ≤ k → a ≤ (C : V) * ‖k‖ ^ M → F V k a
+
+/-- **The bounded Löb premise of a family at the slack `F`**: in every model of `𝗣𝗔`, a `TAct`-proof code of the
+`k`-instance of `p` of length `a` that fits (`F V k a`) makes `p(k)` TRUE in both standard readings. -/
+def LoebSoundOn (p : Semisentence LAct 1) (F : SlackPred) : Prop :=
   ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗣𝗔] (k a : V),
-    SlackFits S e k a →
+    F V k a →
     LenBoxUnbounded TAct a (instB (⌜p⌝ : V) k) →
     Semiformula.Eval (s := stdReading V) ![k] Empty.elim p ∧
     Semiformula.Eval (s := swappedReading V) ![k] Empty.elim p
 
-/-- **The chain lands with the polynomial slack to spare**, for every `k` above a standard threshold, in every
-model: from the box `□_{g k} psiF p (k)`, a proof of `p(k)` of length `a` with `a + S·(‖k‖ + 1)^e ≤ k`. -/
-theorem exists_chain_slack (p : Semisentence LAct 1) {d : ℕ} (hE : BoundedInnerNec d) (S e : ℕ) :
+/-- **The chain lands with the slack to spare**, for every `k` above a standard threshold, in every model: from
+the box `□_{g k} psiF p (k)`, a proof of `p(k)` of a length `a` that fits. -/
+theorem exists_chain_on (p : Semisentence LAct 1) {d : ℕ} (hE : BoundedInnerNec d) {F : SlackPred}
+    (hF : EventuallyFits F) :
     ∃ kHat : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (k : V), (kHat : V) ≤ k →
       LenBoxUnbounded TAct (gBudget k) (instB (⌜psiF p⌝ : V) k) →
-      ∃ a : V, SlackFits S e k a ∧ LenBoxUnbounded TAct a (instB (⌜p⌝ : V) k) := by
+      ∃ a : V, F V k a ∧ LenBoxUnbounded TAct a (instB (⌜p⌝ : V) k) := by
   obtain ⟨N₁, hN₁⟩ := exists_forward_lengthF p
   obtain ⟨Cψ, hCψ⟩ := hE.nec (psiF p)
   obtain ⟨C, hC⟩ := chainBoundF_poly p 0 0 N₁ d Cψ
-  obtain ⟨kHat, hfit⟩ := slack_fits_eventually C (3 * d + 3) S e
+  obtain ⟨kHat, hfit⟩ := hF C (3 * d + 3)
   refine ⟨kHat + 1, fun V _ _ k hk hbox ↦ ?_⟩
   have hk₀ : (kHat : V) ≤ k := le_trans (by push_cast; exact le_self_add) hk
   have hs1 : 1 ≤ ‖k‖ := by
@@ -135,13 +151,13 @@ theorem exists_chain_slack (p : Semisentence LAct 1) {d : ℕ} (hE : BoundedInne
   exact ⟨a, hfit V k a hk₀ (le_trans ha (hC V k hs1)), hp⟩
 
 /-- **`psiF p (k)` is true in both readings for every large `k`, in every model of `𝗣𝗔`**, from the Löb premise
-with a polynomial slack. -/
-theorem psiF_true_poly (p : Semisentence LAct 1) {S e d : ℕ} (hE : BoundedInnerNec d)
-    (hs : LoebSoundPoly p S e) :
+at an eventually available slack. -/
+theorem psiF_true_on (p : Semisentence LAct 1) {d : ℕ} (hE : BoundedInnerNec d) {F : SlackPred}
+    (hF : EventuallyFits F) (hs : LoebSoundOn p F) :
     ∃ kHat : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗣𝗔] (k : V), (kHat : V) ≤ k →
       Semiformula.Eval (s := stdReading V) ![k] Empty.elim (psiF p) ∧
       Semiformula.Eval (s := swappedReading V) ![k] Empty.elim (psiF p) := by
-  obtain ⟨kHat, hchain⟩ := exists_chain_slack p hE S e
+  obtain ⟨kHat, hchain⟩ := exists_chain_on p hE hF
   refine ⟨kHat, fun V _ _ k hk ↦ ?_⟩
   have : V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁ := inferInstance
   constructor
@@ -227,20 +243,19 @@ theorem exists_psiF_instance_length_of_true (p : Semisentence LAct 1)
 
 end fromTruth
 
-/-! ### 5. The family's box, found with a polynomial slack to spare -/
+/-! ### 5. The family's box, found with the slack to spare -/
 
 section found
 
-/-- **The family's box is found within its budget, with a POLYNOMIAL slack to spare**: given bounded inner
-necessitation and the family's Löb premise at the slack `S·(‖k‖ + 1)^e`, for all large `k : ℕ` the `k`-instance of
-`p` has a `TAct`-proof code of some length `a` with `a + S·(‖k‖ + 1)^e ≤ k` (`SlackFits`, in the model's own
-order — hand it to the consumer's `V`-generic lemma at `V := ℕ`). -/
-theorem family_found_poly (p : Semisentence LAct 1) {S e d : ℕ} (hE : BoundedInnerNec d)
-    (hs : LoebSoundPoly p S e) :
-    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ < k → ∃ a : ℕ,
-      SlackFits S e k a ∧ LenBoxUnbounded TAct a (instB (⌜p⌝ : ℕ) k) := by
-  obtain ⟨kHat₁, hchain⟩ := exists_chain_slack p hE S e
-  obtain ⟨kHat, K₀, K₁, K₂, hmeta⟩ := exists_psiF_instance_length_of_true p (psiF_true_poly p hE hs)
+/-- **The family's box is found within its budget, with the slack `F` to spare**: given bounded inner
+necessitation and the family's Löb premise at an eventually available slack, for all large `k : ℕ` the
+`k`-instance of `p` has a `TAct`-proof code of some length `a` that fits (`F ℕ k a`, in the model's own order —
+hand it to the consumer's `V`-generic lemma at `V := ℕ`). -/
+theorem family_found_on (p : Semisentence LAct 1) {d : ℕ} (hE : BoundedInnerNec d) {F : SlackPred}
+    (hF : EventuallyFits F) (hs : LoebSoundOn p F) :
+    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ < k → ∃ a : ℕ, F ℕ k a ∧ LenBoxUnbounded TAct a (instB (⌜p⌝ : ℕ) k) := by
+  obtain ⟨kHat₁, hchain⟩ := exists_chain_on p hE hF
+  obtain ⟨kHat, K₀, K₁, K₂, hmeta⟩ := exists_psiF_instance_length_of_true p (psiF_true_on p hE hF hs)
   refine ⟨kHat₁ + kHat + 2 ^ (K₀ + K₁ + K₂ + 1), fun k hk ↦ ?_⟩
   have h2pow : 2 ≤ 2 ^ (K₀ + K₁ + K₂ + 1) := Nat.le_self_pow (Nat.succ_ne_zero _) 2
   have hbox : LenBoxUnbounded TAct (gBudget k) (instB (⌜psiF p⌝ : ℕ) k) := by
@@ -259,5 +274,59 @@ theorem family_found_poly (p : Semisentence LAct 1) {S e d : ℕ} (hE : BoundedI
   exact hchain ℕ k (le_def.mpr (Or.inr (by rw [natCast_nat]; omega))) hbox
 
 end found
+
+/-! ### 6. Two slacks: polynomial in the bit length, and half the budget -/
+
+section slacks
+
+/-- The polynomial slack is eventually available. -/
+theorem eventuallyFits_slack (S e : ℕ) : EventuallyFits (fun _ _ _ k a ↦ SlackFits S e k a) :=
+  fun C M ↦ slack_fits_eventually C M S e
+
+/-- **The bounded Löb premise of a family with a POLYNOMIAL slack**: a proof of `p(k)` of length `a` with
+`a + S·(‖k‖ + 1)^e ≤ k` makes `p(k)` TRUE in both standard readings. `Family.LoebSound` is the same statement with
+the slack `S₀ + S₁·|p(k)|`. -/
+def LoebSoundPoly (p : Semisentence LAct 1) (S e : ℕ) : Prop :=
+  LoebSoundOn p (fun _ _ _ k a ↦ SlackFits S e k a)
+
+theorem exists_chain_slack (p : Semisentence LAct 1) {d : ℕ} (hE : BoundedInnerNec d) (S e : ℕ) :
+    ∃ kHat : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (k : V), (kHat : V) ≤ k →
+      LenBoxUnbounded TAct (gBudget k) (instB (⌜psiF p⌝ : V) k) →
+      ∃ a : V, SlackFits S e k a ∧ LenBoxUnbounded TAct a (instB (⌜p⌝ : V) k) :=
+  exists_chain_on p hE (eventuallyFits_slack S e)
+
+theorem psiF_true_poly (p : Semisentence LAct 1) {S e d : ℕ} (hE : BoundedInnerNec d)
+    (hs : LoebSoundPoly p S e) :
+    ∃ kHat : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗣𝗔] (k : V), (kHat : V) ≤ k →
+      Semiformula.Eval (s := stdReading V) ![k] Empty.elim (psiF p) ∧
+      Semiformula.Eval (s := swappedReading V) ![k] Empty.elim (psiF p) :=
+  psiF_true_on p hE (eventuallyFits_slack S e) hs
+
+/-- **The family's box is found with a POLYNOMIAL slack to spare**: for all large `k : ℕ`, a proof of the
+`k`-instance of `p` of some length `a` with `a + S·(‖k‖ + 1)^e ≤ k`. -/
+theorem family_found_poly (p : Semisentence LAct 1) {S e d : ℕ} (hE : BoundedInnerNec d)
+    (hs : LoebSoundPoly p S e) :
+    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ < k → ∃ a : ℕ,
+      SlackFits S e k a ∧ LenBoxUnbounded TAct a (instB (⌜p⌝ : ℕ) k) :=
+  family_found_on p hE (eventuallyFits_slack S e) hs
+
+/-- **Half the budget, above a threshold on the bit length**: `a + a ≤ k` and `T ≤ ‖k‖`. The slack of a consumer
+whose own cost is NOT polynomial in the bit length of `k` — the wide two-budget window pays for the numerals of a
+second budget `m` far above `k` — but is below `k/2` once `k` is large. -/
+def HalfFits (T : ℕ) (k a : V) : Prop := a + a ≤ k ∧ (T : V) ≤ ‖k‖
+
+/-- Half the budget is eventually available. -/
+theorem eventuallyFits_half (T : ℕ) : EventuallyFits (fun _ _ _ k a ↦ HalfFits T k a) := by
+  intro C M
+  obtain ⟨kHat₀, h₀⟩ := poly_size_le_eventually (C + C) M
+  refine ⟨kHat₀ + 2 ^ T, fun V _ _ k a hk ha ↦ ⟨?_, ?_⟩⟩
+  · have hk₀ : (kHat₀ : V) ≤ k := le_trans (by push_cast; exact le_self_add) hk
+    calc a + a ≤ (C : V) * ‖k‖ ^ M + (C : V) * ‖k‖ ^ M := add_le_add ha ha
+      _ = ((C + C : ℕ) : V) * ‖k‖ ^ M := by push_cast; ring
+      _ ≤ k := h₀ V k hk₀
+  · have h2 : ((2 ^ T : ℕ) : V) ≤ k := le_trans (by push_cast; exact le_add_self) hk
+    exact le_trans le_self_add (length_ge_of_two_pow_le h2)
+
+end slacks
 
 end ArithS
