@@ -22,6 +22,7 @@ say *why*. Names are stable; older notes cite each other by name.
 | [`ARITH_DEAD_CODE_AUDIT.md`](notes/ARITH_DEAD_CODE_AUDIT.md) | The reachability audits of `arith/` (September and October 2026): method, the tool, what was pruned and why. |
 | [`MERGE_CROSSROAD.md`](notes/MERGE_CROSSROAD.md) | Why a rule bridge `S → S'` is impossible at polynomial budgets, and why cells are re-proved instead. |
 | [`BOUNDED_CONSISTENCY_ROADMAP.md`](notes/BOUNDED_CONSISTENCY_ROADMAP.md) | Post-submission bonus work: the plan for attacking the one question the floors reduce to, its obstacles, and what each phase leaves behind. |
+| [`TWO_BUDGETS.md`](notes/TWO_BUDGETS.md) | DupocBot `k` × DupocBot `m`: what is proved (three `(C, C)` windows, the dichotomy at every pair, the far `(D, D)` regime), how, and the bottlenecks of the open hinge in between. |
 
 ## Archive — decisions that still shape the code
 

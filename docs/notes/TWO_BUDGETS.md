@@ -1,0 +1,103 @@
+# Two budgets: DupocBot `k` × DupocBot `m` in PA-`S'`
+
+*Record of 2026-11-27 … 2026-11-30 (branch `bounded-consistency`, commits `af13791`, `d8a952b`, `222cf11`,
+`ade553a`). Post-submission work; none of it is a matrix cell — the ledger, the census and the two JSON exports are
+unchanged.*
+
+Throughout, `k ≤ m` are the two budgets, `size m` is the bit length of `m`, and "for large `k`" means above an
+existential threshold. By symmetry of the pair the order of the players does not matter.
+
+## 1. What is proved
+
+| Regime | Outcome | Theorem | Scope |
+|---|---|---|---|
+| `m = k` | (C, C) | `outcome_DupocBot_vs_DupocBot` (the matrix cell) | large `k` |
+| `m = 2k` | (C, C) | `Cells/DupocDouble.loeb_DupocBot_vs_DupocBot_double` | large `k` |
+| `k ≤ m ≤ 2k` | (C, C) | `Cells/DupocTwoBudget.loeb_DupocBot_vs_DupocBot_twoBudget` | large `k`, one threshold for the window |
+| `k ≤ m`, `(size m)⁵ ≤ k` | (C, C) | `Cells/DupocWideBudget.loeb_DupocBot_vs_DupocBot_wideBudget` | large `k`, one threshold for the window |
+| any `k`, `m` | (C, C) or (D, D), on one hinge | `Cells/DupocRegimes.dich_DupocBot_twoBudgets`, `dupocHinge_comm` | every `k`, `m` |
+| `k ≤ size m` | (D, D) | `Cells/DupocRegimes.far_DupocBot_twoBudgets` | every `k` |
+
+Each row has its transposed twin for CupodBot (`(C, C) ↔ (D, D)`), and the windows are stated on the outcome
+template in `Outcome/Staggered.lean`. Three standard axioms, no `sorry`.
+
+**Open:** the hinge `DupocHinge k m` ("`DupocBot k` finds its guard within `k`") for
+`k^(1/5) < size m < k`.
+
+## 2. How the (C, C) windows are proved
+
+Löb stays in ONE budget variable; necessitation (`Necessitation/`, ~90k generated lines) is used unchanged.
+
+* **`m = 2k`.** The binary numeral of `2k` is a term in the numeral of `k`, so the guard is one sentence with one
+  budget hole. Löb at the smaller budget on the conjunction of the two guards, then monotonicity of the box.
+* **A window.** The second budget is universally quantified INSIDE the family:
+  `P(k) := ∀ m, [m in the window] → the four guards at (m, k)`. The one-variable Löb theorem finds a proof of
+  `P(k)`; each searcher instantiates the quantifier at its own numeral and cuts the window condition away with
+  short proofs of closed numeral facts (`Assembly/NumeralCompare`, from the provers of `Necessitation/Num*`).
+* **The wide window.** A bound on the bit length is not a comparison of numerals, so the family also quantifies
+  the intermediate VALUES `l = ‖m‖`, `l²`, `l⁴`, `l⁵` and states the window as six facts between variables; at the
+  numerals each is exactly what a prover delivers. The cost is not polynomial in `size k`, so the Löb premise is
+  taken at half the budget (`Assembly/FamilyPoly.family_found_on` at `HalfFits`).
+
+A Löb theorem in two budget variables was NOT built and would be worse: its necessitation step would be paid in
+`size m` (degree 16 and up) instead of `size k`.
+
+## 3. The bottlenecks
+
+Write `L := size m`. The gap is `k^(1/5) < L < k`.
+
+### 3.1 From below: the cost of handling the numeral of `m`
+
+`(C, C)` means EXHIBITING a proof of the guard of length `≤ k`. The Löb part costs a polynomial in `size k`; the
+whole cost is in specializing the family to the actual `m`:
+
+1. plugging in the numeral of `m`: linear in `L`, unavoidable (the guard contains it);
+2. proving that `m` is in the window: the family is only true for `m` in a window, so this cannot be skipped;
+3. the window cannot name its own cost: the cost is `S·L^e` with a constant `S` that depends on the family, so one
+   extra power of `L` absorbs it (`WideBudget.wide_cost_le`).
+
+| Version | Window | What it takes | Status |
+|---|---|---|---|
+| current | `L⁵ ≤ k` | — | proved |
+| tight bound on the product facts (they are about numbers of bit length `O(log L)`; the bound used is quartic in the scale `L + 2`) | `L⁴ ≤ k` | a rewrite of the wide family with four quantified values; `‖l‖² ≤ 3l` (`sq_len_le_three_mul`) | not done |
+| quadratic comparison and length proofs (the provers `leCode`, `lengthEqCode` are cubic: `addCode` recurses on carries) | `L³ ≤ k` | new numeral provers | not done |
+| no extra power for the constant (choose a standard constant `T` with `T ≥ 2·S(T)`: `S` grows like `log T`) | about `T·L² ≤ k` | every `∃ S` of the kit made an explicit function of the formula lengths | not done |
+| floor of the method | about `L² ≲ k` | a bit recursion on a binary numeral has `L` steps, each writing a prefix of up to `L` symbols | an argument, not a theorem |
+| absolute floor | about `L ≲ k` | the guard has about `L` symbols | `far_DupocBot_twoBudgets` |
+
+Between `L²` and `L` this method says nothing; a new idea would be needed — a window condition provable in close
+to linear length, or a family that needs none.
+
+### 3.2 From above: no lower bound on proof length
+
+`(D, D)` means showing that NO proof of the guard has length `≤ k`. The only tool is "a proof is at least as long
+as its conclusion", which is exactly the far regime. Anything below `L ≥ k` is a lower bound on the proofs of one
+specific sentence, beyond its own length; no method is known.
+
+### 3.3 The hinge is not a floor hinge
+
+It has the form of the floors' hinges (`LenBox TAct k` of a guard; a hypothesis-free dichotomy with two cell
+values) but not their nature:
+
+| | Floor hinges (`Cells/FloorDichotomy`, `Outcome/NoShortCon`) | `DupocHinge k m` |
+|---|---|---|
+| the guard is true | whatever the hinge | iff it is found |
+| "true but not found" | the negative side | impossible |
+| finding it certifies | that a search FAILS | that a search SUCCEEDS |
+| the statement | bounded consistency (Gödelian) | "I am provable within the budgets" (a Henkin sentence, Löbian) |
+| decided by `NoShortCon` | all 28 | no |
+| scale | a constant factor around `k` | a polynomial gap, `L` to `L⁴` |
+
+That the hinge does not reduce to bounded consistency is a reading of the structure, not a theorem.
+
+## 4. Reusable pieces
+
+* `Assembly/FamilyPoly`: the family-parametric Löb theorem at any eventually-available slack (`LoebSoundOn`,
+  `family_found_on`); the polynomial slack and `HalfFits` are instances.
+* `Assembly/NumeralCompare`: short proofs, in every model, of `binNumeral a ≤ binNumeral b`, of the length fact and
+  of products.
+* `Cells/TwoBudget`: `inst2`, `ren` (a one-variable description read at a variable of the two-variable context),
+  `qT2` and its instance and truth equations — two numerals in one guard.
+* `Cells/WideBudget`: `numVec` and one quantifier instantiated at a time, `fact2S`, the two proof steps with
+  existential costs (`exists_inst_step`, `exists_mp_step`).
+* The kit is generic in the two guards (`found_pWW`, `found_pWide`); only DupocBot/CupodBot are instantiated.
