@@ -252,4 +252,7 @@ namespace ArithS
 #print axioms staggered_DupocBot_vs_DupocBot_far
 #print axioms staggered_CupodBot_vs_CupodBot_far
 
+#print axioms staggered_DupocBot_vs_CupodBot_tinyCupod
+#print axioms staggered_DupocBot_tiny_vs_CupodBot
+
 end ArithS

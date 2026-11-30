@@ -23,6 +23,9 @@ import ArithS.Cells.DupocTwoBudget
 import ArithS.Cells.WideBudget
 import ArithS.Cells.DupocWideBudget
 import ArithS.Cells.DupocRegimes
+import ArithS.Cells.DupocCupodRegimes
+import ArithS.Cells.GuardLength
+import ArithS.Cells.DupocCupodFar
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1478,5 +1481,35 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms far_DupocBot_twoBudgets
 #print axioms dich_CupodBot_twoBudgets
 #print axioms far_CupodBot_twoBudgets
+
+
+-- DUPOCBOT k × CUPODBOT m, THE RED CELL AT TWO BUDGETS (Cells/DupocCupodRegimes, GuardLength, DupocCupodFar,
+-- 2026-12-01). Three cases on two hinges at every pair (soundness), the (k, m) ↔ (m, k) duality (transposition),
+-- and the two extreme regimes by the POSITIVE method: "a guard is at least as long as the description it writes"
+-- in every model, hence a theorem of TAct the big bot instantiates. No Löb.
+#print axioms not_dupocSees_and_cupodSees
+#print axioms tri_DupocBot_vs_CupodBot
+#print axioms DupocBot_vs_CupodBot_never_CD
+#print axioms dupocSees_iff_cupodSees_swap
+#print axioms not_dupocSees_self
+#print axioms not_dupocSees_both
+#print axioms not_cupodSees_of_tiny
+#print axioms not_dupocSees_of_tiny
+#print axioms termLen_nth_le_termSubst
+#print axioms termLen_nth_le_formulaLen_subst
+#print axioms FOccB_template_plays_opp
+#print axioms length_le_termLen_binNumeral
+#print axioms length_lt_termLen_codeTerm_pSearch
+#print axioms formulaLen_le_of_lenBoxUnbounded
+#print axioms oppGuard_not_found_V
+#print axioms SV_else_V
+#print axioms guardCode_DC
+#print axioms tact_proves_pFar
+#print axioms exists_far_box
+#print axioms exists_pFar_instance
+#print axioms exists_dupocSees_V
+#print axioms dupocSees_of_tiny_cupod
+#print axioms far_DupocBot_vs_CupodBot_CC
+#print axioms far_DupocBot_vs_CupodBot_DD
 
 end ArithS

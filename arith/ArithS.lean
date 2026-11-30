@@ -141,6 +141,9 @@ import ArithS.Cells.DupocTwoBudget
 import ArithS.Cells.WideBudget
 import ArithS.Cells.DupocWideBudget
 import ArithS.Cells.DupocRegimes
+import ArithS.Cells.DupocCupodRegimes
+import ArithS.Cells.GuardLength
+import ArithS.Cells.DupocCupodFar
 import ArithS.Cells.PrudentLoose
 import ArithS.Bridge.Neg
 import ArithS.Bridge.Agent

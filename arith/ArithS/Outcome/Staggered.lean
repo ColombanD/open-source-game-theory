@@ -3,9 +3,10 @@ import ArithS.Cells.DupocDouble
 import ArithS.Cells.DupocTwoBudget
 import ArithS.Cells.DupocWideBudget
 import ArithS.Cells.DupocRegimes
+import ArithS.Cells.DupocCupodFar
 
 /-!
-# ArithS.Outcome.Staggered — outcomes at two DIFFERENT budgets (2026-11-27 … 2026-11-30)
+# ArithS.Outcome.Staggered — outcomes at two DIFFERENT budgets (2026-11-27 … 2026-12-01)
 
 The matrix (`Outcome/Matrix/`) states every cell at one SHARED budget: both players are functions of the
 same `k`. `OutcomeSpecA` itself does not require that — `L R : ℕ → ℕ` are arbitrary budget-indexed codes — so
@@ -30,6 +31,11 @@ census (`Outcome/Check.lean`) and the exporter ignore them. The ledger is unchan
   statement), for every stagger with `k ≤ size (f k)` — budgets too far apart for the small one to write its guard
   (`f k = 2^k`). `staggered_CupodBot_vs_CupodBot_far`: the transposed pair, `(C, C)`. Between the wide window and
   this regime the outcome is `(C, C)` or `(D, D)`, on one hinge (`Cells/DupocRegimes.dich_DupocBot_twoBudgets`).
+
+* DupocBot against CupodBot (the red cell, `(D, C)` at equal budgets, at two budgets):
+  `staggered_DupocBot_vs_CupodBot_tinyCupod` — `DupocBot k × CupodBot (f k) = (C, C)` for all large `k`, for every
+  stagger with `f k ≤ size k`; `staggered_DupocBot_tiny_vs_CupodBot` — `DupocBot (f m) × CupodBot m = (D, D)` for
+  all large `m`, for every stagger with `f m ≤ size m` (`Cells/DupocCupodFar`). All three outcomes occur.
 
 The mathematics is in `Cells/DupocDouble.lean` (Löb at the SMALLER budget, then monotonicity of the box) and,
 for the windows, in `Cells/TwoBudget.lean` and `Cells/WideBudget.lean` (the second budget universally quantified
@@ -120,5 +126,22 @@ theorem staggered_CupodBot_vs_CupodBot_far (f : ℕ → ℕ) (hf : ∀ k, k ≤ 
     OutcomeSpecA .universal (bot CupodBot) (bot fun k ↦ CupodBot (f k)) (some (.C, .C)) :=
   OutcomeSpecA.universal_of fun k ↦
     OutcomeAtA.of_evalGraph₂ (far_CupodBot_twoBudgets k (f k) (hf k)).1 (far_CupodBot_twoBudgets k (f k) (hf k)).2
+
+/-- **`DupocBot k × CupodBot (f k) = (C, C)` in PA-`S'`**, for all large `k`, for every stagger with
+`f k ≤ size k` (`far_DupocBot_vs_CupodBot_CC`, `Cells/DupocCupodFar.lean`): Cupod cannot write its guard, Dupoc
+proves it. -/
+theorem staggered_DupocBot_vs_CupodBot_tinyCupod (f : ℕ → ℕ) (hf : ∀ k, f k ≤ Nat.size k) :
+    OutcomeSpecA .eventual (bot DupocBot) (bot fun k ↦ CupodBot (f k)) (some (.C, .C)) :=
+  OutcomeSpecA.eventual_of (by
+    obtain ⟨k₀, h⟩ := far_DupocBot_vs_CupodBot_CC
+    exact ⟨k₀, fun k hk ↦ OutcomeAtA.of_evalGraph₂ (h k hk (f k) (hf k)).1 (h k hk (f k) (hf k)).2⟩)
+
+/-- **`DupocBot (f m) × CupodBot m = (D, D)` in PA-`S'`**, for all large `m`, for every stagger with
+`f m ≤ size m` (`far_DupocBot_vs_CupodBot_DD`): Dupoc cannot write its guard, Cupod proves it. -/
+theorem staggered_DupocBot_tiny_vs_CupodBot (f : ℕ → ℕ) (hf : ∀ m, f m ≤ Nat.size m) :
+    OutcomeSpecA .eventual (bot fun m ↦ DupocBot (f m)) (bot CupodBot) (some (.D, .D)) :=
+  OutcomeSpecA.eventual_of (by
+    obtain ⟨m₀, h⟩ := far_DupocBot_vs_CupodBot_DD
+    exact ⟨m₀, fun m hm ↦ OutcomeAtA.of_evalGraph₂ (h m hm (f m) (hf m)).1 (h m hm (f m) (hf m)).2⟩)
 
 end ArithS

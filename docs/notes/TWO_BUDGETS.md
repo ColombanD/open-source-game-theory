@@ -1,7 +1,7 @@
-# Two budgets: DupocBot `k` × DupocBot `m` in PA-`S'`
+# Two budgets in PA-`S'`: DupocBot `k` × DupocBot `m`, and DupocBot `k` × CupodBot `m`
 
-*Record of 2026-11-27 … 2026-11-30 (branch `bounded-consistency`, commits `af13791`, `d8a952b`, `222cf11`,
-`ade553a`). Post-submission work; none of it is a matrix cell — the ledger, the census and the two JSON exports are
+*Record of 2026-11-27 … 2026-12-01 (branch `bounded-consistency`, commits `af13791`, `d8a952b`, `222cf11`,
+`ade553a`; §5 after them). Post-submission work; none of it is a matrix cell — the ledger, the census and the two JSON exports are
 unchanged.*
 
 Throughout, `k ≤ m` are the two budgets, `size m` is the bit length of `m`, and "for large `k`" means above an
@@ -101,3 +101,49 @@ That the hinge does not reduce to bounded consistency is a reading of the struct
 * `Cells/WideBudget`: `numVec` and one quantifier instantiated at a time, `fact2S`, the two proof steps with
   existential costs (`exists_inst_step`, `exists_mp_step`).
 * The kit is generic in the two guards (`found_pWW`, `found_pWide`); only DupocBot/CupodBot are instantiated.
+
+## 5. DupocBot `k` × CupodBot `m`: the red cell at two budgets (2026-12-01)
+
+This pair is NOT Löbian. Dupoc's guard says "Cupod cooperates with me", and Cupod cooperates only when its search
+FAILS; Cupod's guard says "Dupoc defects against me", and Dupoc defects only when its search FAILS. Each must
+certify the other's failure: bounded consistency, the nature of the floors (§3.3).
+
+### 5.1 Proved
+
+| Statement | Theorem | Scope |
+|---|---|---|
+| both guards cannot be found | `Cells/DupocCupodRegimes.not_dupocSees_and_cupodSees` | every `k`, `m` |
+| three cases: Dupoc finds ⇒ (C, C); Cupod finds ⇒ (D, D); neither ⇒ (D, C) | `tri_DupocBot_vs_CupodBot` | every `k`, `m` |
+| the outcome (C, D) never occurs | `DupocBot_vs_CupodBot_never_CD` | every `k`, `m` |
+| duality: the pair `(k, m)` is (C, C) iff the pair `(m, k)` is (D, D) | `dupocSees_iff_cupodSees_swap` | every `k`, `m` |
+| `m = k`: (D, C) | `Cells/RedCellEngine.snd_DupocBot_vs_CupodBot` (the matrix cell); here `not_dupocSees_self` | every `k` |
+| `m ≤ size k`: (C, C) | `Cells/DupocCupodFar.far_DupocBot_vs_CupodBot_CC` | large `k` |
+| `k ≤ size m`: (D, D) | `Cells/DupocCupodFar.far_DupocBot_vs_CupodBot_DD` | large `m` |
+
+All three outcomes occur. On the outcome template: `Outcome/Staggered.staggered_DupocBot_vs_CupodBot_tinyCupod`,
+`staggered_DupocBot_tiny_vs_CupodBot`.
+
+**Method of the extreme regimes — the positive one, no Löb.** The tiny bot cannot write its guard (symbol
+counting). The big bot must FIND a proof of that, and does, because the counting argument holds in every model
+(`Cells/GuardLength.oppGuard_not_found_V`: a variable that occurs in a formula is written out by the
+substitution; the description of a searcher writes its budget; a proof is at least as long as its conclusion), so
+by completeness it is a theorem of `TAct`, uniformly in the two budgets (`tact_proves_pFar`). The big bot
+instantiates it at three numerals and cuts two numeral facts away, with the kit of §4.
+
+### 5.2 Not proved, and what it would take
+
+The expected picture (an analysis, not a theorem):
+
+| Budgets | Expected | Why | Status |
+|---|---|---|---|
+| `m ≤ size k` | (C, C) | symbol counting, certified by Dupoc | proved |
+| `size k < m ≪ k` | (C, C) | Dupoc proves "Cupod's search fails" by a short proof of consistency at level `m` | needs the polynomial UPPER bound on proofs of bounded consistency (Pudlák), not mechanized |
+| `m` comparable to `k` | (D, C) | neither can certify the other's failure | `m = k` proved; a band around it would follow from `NoShortCon` through `Cells/ConReduction` (not done); unconditionally out of reach |
+| `size m < k ≪ m` | (D, D) | mirror image | as the second row |
+| `k ≤ size m` | (D, D) | mirror image | proved |
+
+The two boundaries sit where one budget is just enough to prove the consistency of the other: the pair would
+measure the length of the shortest proof of bounded consistency. The statement to aim for is the reduction in both
+directions — `DupocSees k m` iff `TAct` proves `Con_TAct(m ∓ …)` within `k ± …` — the two-budget form of
+`Cells/FloorDichotomy` §5 (DupocBot × DBot). Not started.
+
