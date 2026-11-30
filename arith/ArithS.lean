@@ -145,6 +145,7 @@ import ArithS.Cells.DupocCupodRegimes
 import ArithS.Cells.GuardLength
 import ArithS.Cells.DupocCupodFar
 import ArithS.Cells.DupocCupodReduction
+import ArithS.Cells.QuadCompare
 import ArithS.Cells.PrudentLoose
 import ArithS.Bridge.Neg
 import ArithS.Bridge.Agent
@@ -159,6 +160,7 @@ import ArithS.Outcome.Floor
 import ArithS.Outcome.Floors
 import ArithS.Outcome.Lint
 import ArithS.Outcome.NoShortCon
+import ArithS.Outcome.NoShortConBand
 import ArithS.Outcome.Staggered
 import ArithS.Cells.RedCellEngine
 import ArithS.Outcome.Matrix.CIMCIC

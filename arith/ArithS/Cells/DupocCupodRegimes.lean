@@ -3,7 +3,7 @@ import ArithS.Cells.RedCellEngine
 import ArithS.Cells.SelfDual
 
 /-!
-# ArithS.Cells.DupocCupodRegimes — DupocBot `k` × CupodBot `m`: three cases, one duality (2026-12-01)
+# ArithS.Cells.DupocCupodRegimes — DupocBot `k` × CupodBot `m`: three cases, one duality (2026-11-30)
 
 The red cell (`Cells/RedCellEngine`: `DupocBot k × CupodBot k = (D, C)` at every `k`) at two DIFFERENT budgets.
 Unlike the self-play (`Cells/DupocRegimes`), this pair is GÖDELIAN: Dupoc's guard says "Cupod cooperates with

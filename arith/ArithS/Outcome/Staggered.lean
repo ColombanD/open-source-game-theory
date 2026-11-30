@@ -6,7 +6,7 @@ import ArithS.Cells.DupocRegimes
 import ArithS.Cells.DupocCupodFar
 
 /-!
-# ArithS.Outcome.Staggered — outcomes at two DIFFERENT budgets (2026-11-27 … 2026-12-01)
+# ArithS.Outcome.Staggered — outcomes at two DIFFERENT budgets (2026-11-27 … 2026-11-30)
 
 The matrix (`Outcome/Matrix/`) states every cell at one SHARED budget: both players are functions of the
 same `k`. `OutcomeSpecA` itself does not require that — `L R : ℕ → ℕ` are arbitrary budget-indexed codes — so

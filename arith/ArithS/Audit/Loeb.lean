@@ -167,5 +167,9 @@ namespace ArithS
 #print axioms exists_lengthFact_proofs
 #print axioms lenBoxUnbounded_mulFact
 #print axioms exists_mulFact_proofs
+-- The base cases of the quadratic comparison (`Cells/QuadCompare`, 2026-11-30): `a ≤ 1`, `≤` and `<`, within `O(s²)`.
+#print axioms lenBoxUnbounded_leFact_small
+#print axioms lenBoxUnbounded_ltFact_small
+#print axioms exists_small_proofs
 
 end ArithS

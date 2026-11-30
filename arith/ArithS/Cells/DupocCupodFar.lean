@@ -3,7 +3,7 @@ import ArithS.Cells.DupocCupodRegimes
 import ArithS.Cells.DupocWideBudget
 
 /-!
-# ArithS.Cells.DupocCupodFar — DupocBot `k` × CupodBot `m`: the two extreme regimes (2026-12-01)
+# ArithS.Cells.DupocCupodFar — DupocBot `k` × CupodBot `m`: the two extreme regimes (2026-11-30)
 
 * **`far_DupocBot_vs_CupodBot_CC`**: `(C, C)` for all large `k` and every `m ≤ size k`. Cupod is too small to
   write its guard, so it cooperates; Dupoc PROVES that, within `k`, and cooperates.

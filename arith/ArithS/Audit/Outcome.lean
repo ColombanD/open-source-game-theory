@@ -20,6 +20,7 @@ import ArithS.Outcome.Matrix.TitForTatBot
 import ArithS.Outcome.Matrix.WaryBot
 import ArithS.Outcome.Floors
 import ArithS.Outcome.NoShortCon
+import ArithS.Outcome.NoShortConBand
 import ArithS.Outcome.Staggered
 
 /-!
@@ -254,5 +255,20 @@ namespace ArithS
 
 #print axioms staggered_DupocBot_vs_CupodBot_tinyCupod
 #print axioms staggered_DupocBot_tiny_vs_CupodBot
+
+
+-- DUPOCBOT k × CUPODBOT m NEAR THE DIAGONAL, UNDER `NoShortCon` (Outcome/NoShortConBand, 2026-11-30): the bridge
+-- from the two-budget consistency sentence to `conBelow` (one quadratic comparison of numerals), then the band.
+-- `NoShortCon` is a HYPOTHESIS of the last six, never an axiom.
+#print axioms tact_bridge
+#print axioms exists_bridge_box
+#print axioms hinge_reduces_to_conBelow_DupocBot_vs_CupodBot
+#print axioms NoShortCon.not_dupocSees_near
+#print axioms noShortCon_DupocBot_blind_below
+#print axioms noShortCon_CupodBot_blind_below
+#print axioms noShortCon_DupocBot_vs_CupodBot_order
+#print axioms noShortCon_DupocBot_vs_CupodBot_band
+#print axioms noShortCon_staggered_DupocBot_vs_CupodBot_shift
+#print axioms noShortCon_staggered_DupocBot_shift_vs_CupodBot
 
 end ArithS

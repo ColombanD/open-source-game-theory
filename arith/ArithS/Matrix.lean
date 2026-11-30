@@ -36,6 +36,7 @@ import ArithS.Cells.DupocCupodRegimes
 import ArithS.Cells.GuardLength
 import ArithS.Cells.DupocCupodFar
 import ArithS.Cells.DupocCupodReduction
+import ArithS.Cells.QuadCompare
 import ArithS.Cells.FloorVerdicts
 import ArithS.Cells.JustSlot
 import ArithS.Cells.KhatCells
@@ -69,6 +70,7 @@ import ArithS.Outcome.Floor
 import ArithS.Outcome.Floors
 import ArithS.Outcome.Lint
 import ArithS.Outcome.NoShortCon
+import ArithS.Outcome.NoShortConBand
 import ArithS.Outcome.Staggered
 import ArithS.Tau.Spec
 import ArithS.Tau.Attr

@@ -24,6 +24,13 @@ necessitation:
     exists_lengthFact_proofs : ∃ S, ∀ V m s, 1 ≤ s → ‖m‖ ≤ s → □_{S·s³} (binNumeral ‖m‖ = ‖binNumeral m‖)
     exists_mulFact_proofs    : ∃ S, ∀ V x y s, 1 ≤ s → ‖y‖ + 1 ≤ s → ‖x·y + x + y‖ ≤ s →
                                  □_{S·s⁴} (binNumeral x · binNumeral y = binNumeral (x·y)).
+
+The base cases of the QUADRATIC comparison of `Cells/QuadCompare` (2026-11-30): when `a ≤ 1` the same provers cost
+`O(s²)`, for `≤` and for `<`:
+
+    exists_small_proofs : ∃ S, ∀ V a b s, 1 ≤ s → a ≤ 1 → ‖b‖ ≤ s →
+                            (a ≤ b → □_{S·s²} (binNumeral a ≤ binNumeral b)) ∧
+                            (a < b → □_{S·s²} (binNumeral a < binNumeral b)).
 -/
 
 namespace ArithS
@@ -185,5 +192,106 @@ theorem exists_mulFact_proofs :
   obtain ⟨tbl, htbl⟩ := htab V
   obtain ⟨tblM, htblM⟩ := htabM V
   exact lenBoxUnbounded_mono_V (hS V s hs) (lenBoxUnbounded_mulFact htbl htblM hy hxy)
+
+/-! ### Comparisons with `0` and `1`: quadratic
+
+For `a ≤ 1` the provers of `NumSteps` are quadratic, not cubic: the addition behind `leCode` recurses on the bits
+of `a`. These are the base cases of the bit-by-bit comparison of `Cells/QuadCompare`. -/
+
+/-- The cost of comparing `0` or `1` with a numeral of bit length `≤ s`: quadratic in `s`. -/
+noncomputable def smallCost (N B s : V) : V := (3 * (s + 2) + 4) * nodeCost N B (12 * s + 3)
+
+lemma length_le_one_of_le_one {a : V} (ha : a ≤ 1) : ‖a‖ ≤ 1 := by
+  have := length_monotone ha
+  rwa [length_one] at this
+
+lemma length_succ_le_two_of_le_one {a : V} (ha : a ≤ 1) : ‖a + 1‖ ≤ 2 := by
+  have h2 : a + 1 ≤ 2 * 1 := by rw [two_mul]; exact add_le_add ha le_rfl
+  have := length_monotone h2
+  rwa [length_two_mul_of_pos (by simp), length_one, one_add_one_eq_two] at this
+
+theorem lenBoxUnbounded_leFact_small {tbl N B : V} (htbl : NumTableOK tbl N B) {a b s : V} (ha : a ≤ 1)
+    (hab : a ≤ b) (hb : ‖b‖ ≤ s) :
+    LenBoxUnbounded TAct (smallCost N B s) (leFact (binNumeral a) (binNumeral b)) := by
+  refine ⟨leCode tbl a b, ?_, ?_⟩
+  · unfold Proof
+    rw [singleton_eq_insert]
+    exact leCode_proof htbl hab
+  · have ha1 := length_le_one_of_le_one ha
+    have h1 := proofLen_addCode_le htbl a (b - a)
+    rw [add_tsub_cancel_of_le hab] at h1
+    refine le_trans (proofLen_leCode_le htbl hab) ?_
+    calc proofLen TAct (addCode tbl a (b - a)) + nodeCost N B (12 * ‖b‖ + 3)
+        ≤ (1 + 1) * (s + 2) * nodeCost N B (12 * s + 3) + nodeCost N B (12 * s + 3) := by
+          refine add_le_add (le_trans h1 ?_) (nodeCost_mono (by gcongr))
+          exact mul_le_mul (mul_le_mul (add_le_add ha1 le_rfl) (add_le_add hb le_rfl) zero_le zero_le)
+            (nodeCost_mono (by gcongr)) zero_le zero_le
+      _ ≤ smallCost N B s := by
+          unfold smallCost
+          calc (1 + 1) * (s + 2) * nodeCost N B (12 * s + 3) + nodeCost N B (12 * s + 3)
+              = (2 * (s + 2) + 1) * nodeCost N B (12 * s + 3) := by ring
+            _ ≤ (3 * (s + 2) + 4) * nodeCost N B (12 * s + 3) := by gcongr <;> norm_num
+
+theorem lenBoxUnbounded_ltFact_small {tbl N B : V} (htbl : NumTableOK tbl N B) {a b s : V} (ha : a ≤ 1)
+    (hab : a < b) (hb : ‖b‖ ≤ s) (hs : 1 ≤ s) :
+    LenBoxUnbounded TAct (smallCost N B s) (ltFact (binNumeral a) (binNumeral b)) := by
+  refine ⟨ltCode tbl a b, ?_, ?_⟩
+  · unfold Proof
+    rw [singleton_eq_insert]
+    exact ltCode_proof htbl hab
+  · have ha1 := length_le_one_of_le_one ha
+    have ha2 := length_succ_le_two_of_le_one ha
+    have hab' : a + 1 ≤ b := lt_iff_succ_le.mp hab
+    have hsucc := proofLen_succCode_le htbl a
+    have hle := proofLen_leCode_le htbl hab'
+    have hadd := proofLen_addCode_le htbl (a + 1) (b - (a + 1))
+    rw [add_tsub_cancel_of_le hab'] at hadd
+    have h15 : (6 : V) * ‖a + 1‖ + 3 ≤ 12 * s + 3 := by
+      refine add_le_add ?_ le_rfl
+      calc (6 : V) * ‖a + 1‖ ≤ 6 * 2 := by gcongr
+        _ = 12 * 1 := by norm_num
+        _ ≤ 12 * s := by gcongr
+    have hE : (12 : V) * ‖b‖ + 3 ≤ 12 * s + 3 := by gcongr
+    refine le_trans (proofLen_ltCode_le htbl hab) ?_
+    calc proofLen TAct (succCode tbl a) + proofLen TAct (leCode tbl (a + 1) b) + nodeCost N B (12 * ‖b‖ + 3)
+        ≤ (1 + 1) * nodeCost N B (12 * s + 3)
+          + ((2 + 1) * (s + 2) * nodeCost N B (12 * s + 3) + nodeCost N B (12 * s + 3))
+          + nodeCost N B (12 * s + 3) := by
+          refine add_le_add (add_le_add ?_ ?_) (nodeCost_mono hE)
+          · exact le_trans hsucc (mul_le_mul (add_le_add ha1 le_rfl) (nodeCost_mono h15) zero_le zero_le)
+          · refine le_trans hle (add_le_add (le_trans hadd ?_) (nodeCost_mono hE))
+            exact mul_le_mul (mul_le_mul (add_le_add ha2 le_rfl) (add_le_add hb le_rfl) zero_le zero_le)
+              (nodeCost_mono hE) zero_le zero_le
+      _ = smallCost N B s := by unfold smallCost; ring
+
+theorem smallCost_PLE (N B : ℕ) :
+    ∃ S : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (s : V), 1 ≤ s →
+      PLE s (smallCost (N : V) (B : V) s) S 2 :=
+  ⟨_, fun V _ _ s hs ↦
+    have hv : PLE s s 1 1 := PLE.var
+    have h2 : PLE s (s + 2) (1 + 2) 1 := hv.add (PLE.mono hs (PLE.literal 2) le_rfl (Nat.zero_le 1))
+    have h3 : PLE s (3 * (s + 2) + 4) (3 * (1 + 2) + 4) 1 :=
+      (PLE.mono hs (PLE.mul (PLE.literal 3) h2) le_rfl (by omega)).add
+        (PLE.mono hs (PLE.literal 4) le_rfl (Nat.zero_le 1))
+    have hE : PLE s (12 * s + 3) (12 * 1 + 3) 1 :=
+      (PLE.mono hs (PLE.mul (PLE.literal 12) hv) le_rfl (by omega)).add
+        (PLE.mono hs (PLE.literal 3) le_rfl (Nat.zero_le 1))
+    have hnc : PLE s (nodeCost (N : V) (B : V) (12 * s + 3)) (N + 800 * (B * (12 * 1 + 3))) 1 :=
+      (PLE.mono hs (PLE.const N) le_rfl (Nat.zero_le 1)).add
+        (PLE.mono hs (PLE.mul (PLE.literal 800) (PLE.mono hs (PLE.mul (PLE.const B) hE) le_rfl (by omega : 0 + 1 ≤ 1)))
+          le_rfl (by omega))
+    PLE.mono hs (h3.mul hnc) le_rfl (by omega)⟩
+
+/-- **Comparisons with `0` and `1` have proofs quadratic in the bit length**, with ONE standard constant. -/
+theorem exists_small_proofs :
+    ∃ S : ℕ, ∀ (V : Type) [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (a b s : V), 1 ≤ s → a ≤ 1 → ‖b‖ ≤ s →
+      (a ≤ b → LenBoxUnbounded TAct ((S : V) * s ^ 2) (leFact (binNumeral a) (binNumeral b))) ∧
+      (a < b → LenBoxUnbounded TAct ((S : V) * s ^ 2) (ltFact (binNumeral a) (binNumeral b))) := by
+  obtain ⟨N, B, htab⟩ := exists_numTable
+  obtain ⟨S, hS⟩ := smallCost_PLE N B
+  refine ⟨S, fun V _ _ a b s hs ha hb ↦ ?_⟩
+  obtain ⟨tbl, htbl⟩ := htab V
+  exact ⟨fun hab ↦ lenBoxUnbounded_mono_V (hS V s hs) (lenBoxUnbounded_leFact_small htbl ha hab hb),
+    fun hab ↦ lenBoxUnbounded_mono_V (hS V s hs) (lenBoxUnbounded_ltFact_small htbl ha hab hb hs)⟩
 
 end ArithS

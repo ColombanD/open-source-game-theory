@@ -1,7 +1,7 @@
 import ArithS.Cells.DupocCupodFar
 
 /-!
-# ArithS.Cells.DupocCupodReduction — DupocBot `k` × CupodBot `m`: the hinge IS bounded consistency at the other budget (2026-12-02)
+# ArithS.Cells.DupocCupodReduction — DupocBot `k` × CupodBot `m`: the hinge IS bounded consistency at the other budget (2026-11-30)
 
 `Cells/DupocCupodRegimes` reduces the pair to two hinges; `Cells/DupocCupodFar` decides them when one budget is below
 the bit length of the other. This module says what the hinge IS in between, in both directions, at EVERY pair of

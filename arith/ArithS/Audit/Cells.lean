@@ -27,6 +27,7 @@ import ArithS.Cells.DupocCupodRegimes
 import ArithS.Cells.GuardLength
 import ArithS.Cells.DupocCupodFar
 import ArithS.Cells.DupocCupodReduction
+import ArithS.Cells.QuadCompare
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1485,7 +1486,7 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 
 
 -- DUPOCBOT k × CUPODBOT m, THE RED CELL AT TWO BUDGETS (Cells/DupocCupodRegimes, GuardLength, DupocCupodFar,
--- 2026-12-01). Three cases on two hinges at every pair (soundness), the (k, m) ↔ (m, k) duality (transposition),
+-- 2026-11-30). Three cases on two hinges at every pair (soundness), the (k, m) ↔ (m, k) duality (transposition),
 -- and the two extreme regimes by the POSITIVE method: "a guard is at least as long as the description it writes"
 -- in every model, hence a theorem of TAct the big bot instantiates. No Löb.
 #print axioms not_dupocSees_and_cupodSees
@@ -1515,7 +1516,7 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 
 
 -- DUPOCBOT k × CUPODBOT m: THE HINGE IS BOUNDED CONSISTENCY AT THE OTHER BUDGET (Cells/DupocCupodReduction,
--- 2026-12-02). Both directions, every pair of budgets, linear overhead in the two bit lengths; and one direction to
+-- 2026-11-30). Both directions, every pair of budgets, linear overhead in the two bit lengths; and one direction to
 -- literal consistency.
 #print axioms eval_box2_iff
 #print axioms guardCode_CD
@@ -1531,5 +1532,22 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms tact_qDC_imp_con2
 #print axioms con2_true_iff
 #print axioms hinge_reduces_to_literal_consistency_DupocBot_vs_CupodBot
+
+
+-- A COMPARISON OF BINARY NUMERALS HAS A QUADRATIC PROOF (Cells/QuadCompare, 2026-11-30): `≤` and `<` together, by
+-- the recursion on the bits of both numerals; eight doubling rows, each a theorem of `TAct` by completeness.
+#print axioms tact_row
+#print axioms row_L1
+#print axioms row_L2
+#print axioms row_L3
+#print axioms row_L4
+#print axioms row_T1
+#print axioms row_T2
+#print axioms row_T3
+#print axioms row_T4
+#print axioms exists_cmp_steps
+#print axioms cmp_quad_aux
+#print axioms exists_cmp_quad
+#print axioms exists_leFact_proofs_quad
 
 end ArithS

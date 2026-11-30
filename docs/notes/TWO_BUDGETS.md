@@ -1,7 +1,7 @@
 # Two budgets in PA-`S'`: DupocBot `k` × DupocBot `m`, and DupocBot `k` × CupodBot `m`
 
-*Record of 2026-11-27 … 2026-12-01 (branch `bounded-consistency`, commits `af13791`, `d8a952b`, `222cf11`,
-`ade553a`; §5 after them). Post-submission work; none of it is a matrix cell — the ledger, the census and the two JSON exports are
+*Record of 2026-11-27 … 2026-11-30 (branch `bounded-consistency`, commits `af13791`, `d8a952b`, `222cf11`,
+`ade553a`; §5 after them: `f977c0e`, `800aa6b`, then §5.3). Post-submission work; none of it is a matrix cell — the ledger, the census and the two JSON exports are
 unchanged.*
 
 Throughout, `k ≤ m` are the two budgets, `size m` is the bit length of `m`, and "for large `k`" means above an
@@ -60,7 +60,7 @@ whole cost is in specializing the family to the actual `m`:
 |---|---|---|---|
 | current | `L⁵ ≤ k` | — | proved |
 | tight bound on the product facts (they are about numbers of bit length `O(log L)`; the bound used is quartic in the scale `L + 2`) | `L⁴ ≤ k` | a rewrite of the wide family with four quantified values; `‖l‖² ≤ 3l` (`sq_len_le_three_mul`) | not done |
-| quadratic comparison and length proofs (the provers `leCode`, `lengthEqCode` are cubic: `addCode` recurses on carries) | `L³ ≤ k` | new numeral provers | not done |
+| quadratic comparison and length proofs (the provers `leCode`, `lengthEqCode` are cubic: `addCode` recurses on carries) | `L³ ≤ k` | new numeral provers | the comparison exists since §5.3 (`Cells/QuadCompare.exists_cmp_quad`); the length prover does not; not applied to this window |
 | no extra power for the constant (choose a standard constant `T` with `T ≥ 2·S(T)`: `S` grows like `log T`) | about `T·L² ≤ k` | every `∃ S` of the kit made an explicit function of the formula lengths | not done |
 | floor of the method | about `L² ≲ k` | a bit recursion on a binary numeral has `L` steps, each writing a prefix of up to `L` symbols | an argument, not a theorem |
 | absolute floor | about `L ≲ k` | the guard has about `L` symbols | `far_DupocBot_twoBudgets` |
@@ -95,14 +95,14 @@ That the hinge does not reduce to bounded consistency is a reading of the struct
 * `Assembly/FamilyPoly`: the family-parametric Löb theorem at any eventually-available slack (`LoebSoundOn`,
   `family_found_on`); the polynomial slack and `HalfFits` are instances.
 * `Assembly/NumeralCompare`: short proofs, in every model, of `binNumeral a ≤ binNumeral b`, of the length fact and
-  of products.
+  of products (cubic and quartic). `Cells/QuadCompare`: `≤` and `<` between binary numerals within `O(‖b‖²)`.
 * `Cells/TwoBudget`: `inst2`, `ren` (a one-variable description read at a variable of the two-variable context),
   `qT2` and its instance and truth equations — two numerals in one guard.
 * `Cells/WideBudget`: `numVec` and one quantifier instantiated at a time, `fact2S`, the two proof steps with
   existential costs (`exists_inst_step`, `exists_mp_step`).
 * The kit is generic in the two guards (`found_pWW`, `found_pWide`); only DupocBot/CupodBot are instantiated.
 
-## 5. DupocBot `k` × CupodBot `m`: the red cell at two budgets (2026-12-01)
+## 5. DupocBot `k` × CupodBot `m`: the red cell at two budgets (2026-11-30)
 
 This pair is NOT Löbian. Dupoc's guard says "Cupod cooperates with me", and Cupod cooperates only when its search
 FAILS; Cupod's guard says "Dupoc defects against me", and Dupoc defects only when its search FAILS. Each must
@@ -130,7 +130,7 @@ substitution; the description of a searcher writes its budget; a proof is at lea
 by completeness it is a theorem of `TAct`, uniformly in the two budgets (`tact_proves_pFar`). The big bot
 instantiates it at three numerals and cuts two numeral facts away, with the kit of §4.
 
-### 5.2 The hinge is bounded consistency at the other budget (2026-12-02)
+### 5.2 The hinge is bounded consistency at the other budget
 
 `Cells/DupocCupodReduction`, at EVERY pair of budgets, with ONE standard constant `C`:
 
@@ -155,22 +155,46 @@ The first two rows are an equivalence with the SENTENCE-SPECIFIC consistency sta
 from literal consistency back to the hinge one would have to prove the guard's negation shortly, which is the
 other hinge.
 
-### 5.3 Not proved, and what it would take
+### 5.3 The band `(D, C)` around the diagonal, under `NoShortCon`
 
-The expected picture (an analysis, not a theorem):
+`Outcome/NoShortConBand`. `NoShortCon` (`Outcome/NoShortCon`) is the one open proposition behind the 28 floors: for
+large `m`, `TAct` has no proof of `Con_TAct(m − O(size m))` within `m + O((size m)²)`. It is a HYPOTHESIS of each
+theorem below, never an axiom.
 
-| Budgets | Expected | Why | Status |
+| Statement (under `NoShortCon`) | Theorem | Scope |
+|---|---|---|
+| `DupocBot k` does not see through `CupodBot m` when `k ≤ m + E·(size m)²` | `NoShortCon.not_dupocSees_near` | every `E`, large `m` |
+| the smaller Dupoc never sees through the larger Cupod; the smaller Cupod never sees through the larger Dupoc | `noShortCon_DupocBot_blind_below`, `noShortCon_CupodBot_blind_below` | large budgets |
+| (C, C) needs `m < k`; (D, D) needs `k < m` | `noShortCon_DupocBot_vs_CupodBot_order` | large budgets |
+| (D, C) when `k ≤ m + E·(size m)²` and `m ≤ k + E·(size k)²` | `noShortCon_DupocBot_vs_CupodBot_band` | every `E`, large budgets |
+| `DupocBot k × CupodBot (k + c)` and `DupocBot (k + c) × CupodBot k` are (D, C) | `noShortCon_staggered_DupocBot_vs_CupodBot_shift`, `…_shift_vs_CupodBot` | every constant `c`, large `k` |
+
+Without the hypothesis, one theorem: `hinge_reduces_to_conBelow_DupocBot_vs_CupodBot` — if `DupocBot k` sees through
+`CupodBot m` and `k ≤ 2m`, then `TAct` proves `Con_TAct(m − C₀ − C₁·size m)`, the sentence of `NoShortCon`, within
+`k + E·(size m + 2)²`.
+
+**What had to be built.** §5.2 produces `con2 C (m, k)`, whose slack carries `size k`; `NoShortCon` speaks of
+`conBelow C₀ C₁ (m)`. `TAct` proves `k ≤ 2m → con2 C (m, k) → conBelow (2C) (2C) (m)` uniformly (`tact_bridge`), and
+the instance at two numerals leaves the closed comparison `k ≤ 2m` to prove. The prover at hand was cubic in the bit
+length (`Assembly/NumeralCompare.exists_leFact_proofs`, through an addition); `NoShortCon` allows a quadratic
+overhead. So: **`Cells/QuadCompare`, a comparison of binary numerals with a QUADRATIC proof**
+(`exists_cmp_quad`, in every model of `𝗜𝚺₁`): `≤` and `<` proved together by recursion on the bits of both
+numerals, eight doubling rows (`2x ≤ 2y` from `x ≤ y`, `2x + 1 ≤ 2y` from `x < y`, …), each a theorem of `TAct` by
+completeness; `binNumeral (2x)` and `binNumeral (2x + 1)` are built from `binNumeral x` as terms, so one step is two
+instantiations and one modus ponens, linear in the bit length. `NoShortCon` itself is unchanged.
+
+### 5.4 Not proved, and what it would take
+
+| Budgets | Outcome | Why | Status |
 |---|---|---|---|
 | `m ≤ size k` | (C, C) | symbol counting, certified by Dupoc | proved |
-| `size k < m ≪ k` | (C, C) | Dupoc proves "Cupod's search fails" by a short proof of consistency at level `m` | by §5.2 this IS the polynomial UPPER bound on proofs of bounded consistency (Pudlák), for Cupod's guard; not mechanized |
-| `m` comparable to `k` | (D, C) | neither can certify the other's failure | `m = k` proved; see below |
-| `size m < k ≪ m` | (D, D) | mirror image | as the second row |
+| `size k < m ≪ k` | (C, C) expected | Dupoc proves "Cupod's search fails" by a short proof of consistency at level `m` | by §5.2 this IS the polynomial UPPER bound on proofs of bounded consistency (Pudlák), for Cupod's guard; not mechanized |
+| `m` within `E·(size)²` of `k` | (D, C) | neither can certify the other's failure | `m = k` proved; the band proved under `NoShortCon` (§5.3) |
+| `size m < k ≪ m` | (D, D) expected | mirror image of the second row | as the second row |
 | `k ≤ size m` | (D, D) | mirror image | proved |
 
-**The band `(D, C)` around `k = m` under `NoShortCon` is NOT drawn**, and not for lack of the reduction.
-`Outcome/NoShortCon` speaks of the one-variable sentence `conBelow C₀ C₁ (m)` and allows an overhead quadratic in
-`size m`. §5.2 produces `con2 C (m, k)`, a different sentence (its slack carries `size k`). Turning one into the other
-inside a proof needs `k ≤ m` between numerals, and the available proof of that is cubic. Two ways out, neither
-taken: a hypothesis stated for the two-budget sentence (a new named proposition), or a comparison prover of
-quadratic length.
-
+Under `NoShortCon` only two questions remain, mirror images of each other: for `m < k`, is it (C, C) or (D, C)?
+That is exactly "does `TAct` prove the consistency of length-`m` proofs within `k`", for Cupod's guard — the proof
+length of bounded consistency, with its constant: the band of §5.3 has width `(size)²` because that is the margin
+`NoShortCon` states; where it really ends (`k = 2m`? `k = m^{1+ε}`?) is the open problem itself, not a gap of the
+mechanization.

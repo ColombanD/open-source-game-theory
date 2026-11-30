@@ -2,7 +2,7 @@ import ArithS.Cells.Common.Bots
 import ArithS.Necessitation.Package
 
 /-!
-# ArithS.Cells.GuardLength — a guard is at least as long as the description it writes, IN EVERY MODEL (2026-12-01)
+# ArithS.Cells.GuardLength — a guard is at least as long as the description it writes, IN EVERY MODEL (2026-11-30)
 
 `Cells/DupocRegimes.oppSelf_guard_not_found_of_long` is symbol counting at `ℕ`: a guard that names the opponent
 is longer than the opponent's budget has bits, and a proof is at least as long as its conclusion. To make
