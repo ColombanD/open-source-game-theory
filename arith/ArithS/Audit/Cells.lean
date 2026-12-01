@@ -29,6 +29,7 @@ import ArithS.Cells.DupocCupodFar
 import ArithS.Cells.DupocCupodReduction
 import ArithS.Cells.QuadCompare
 import ArithS.Cells.DupocCubeBudget
+import ArithS.Cells.DupocSquareBudget
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1580,5 +1581,20 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms loeb_DupocBot_cubeBudget_core
 #print axioms loeb_DupocBot_vs_DupocBot_cubeBudget
 #print axioms loeb_CupodBot_vs_CupodBot_cubeBudget
+
+-- THE SQUARE WINDOW `T·‖m‖² ≤ k` (Cells/SquareBudget, Cells/DupocSquareBudget, 2026-11-30): the constant of the
+-- window is a VARIABLE of one formula, filled with a numeral; the cost constant does not depend on it.
+#print axioms termSubst_stdNumA
+#print axioms instB_pSq
+#print axioms exists_sq_box
+#print axioms eval_pSq_iff
+#print axioms exists_fourBoxesSq
+#print axioms sq_cost_le
+#print axioms fourBoxesSq_lenBox
+#print axioms loebSoundOn_pSq_of
+#print axioms found_pSq
+#print axioms loeb_DupocBot_squareBudget_core
+#print axioms loeb_DupocBot_vs_DupocBot_squareBudget
+#print axioms loeb_CupodBot_vs_CupodBot_squareBudget
 
 end ArithS

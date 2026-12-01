@@ -1,7 +1,7 @@
 # Two budgets in PA-`S'`: DupocBot `k` × DupocBot `m`, and DupocBot `k` × CupodBot `m`
 
 *Record of 2026-11-27 … 2026-11-30 (branch `bounded-consistency`, commits `af13791`, `d8a952b`, `222cf11`,
-`ade553a`; §5 after them: `f977c0e`, `800aa6b`, `c5ceaca`; then the cube window). Post-submission work; none of it is a matrix cell — the ledger, the census and the two JSON exports are
+`ade553a`; §5 after them: `f977c0e`, `800aa6b`, `c5ceaca`, `0a2c22a`; then the square window). Post-submission work; none of it is a matrix cell — the ledger, the census and the two JSON exports are
 unchanged.*
 
 Throughout, `k ≤ m` are the two budgets, `size m` is the bit length of `m`, and "for large `k`" means above an
@@ -16,6 +16,7 @@ existential threshold. By symmetry of the pair the order of the players does not
 | `k ≤ m ≤ 2k` | (C, C) | `Cells/DupocTwoBudget.loeb_DupocBot_vs_DupocBot_twoBudget` | large `k`, one threshold for the window |
 | `k ≤ m`, `(size m)⁵ ≤ k` | (C, C) | `Cells/DupocWideBudget.loeb_DupocBot_vs_DupocBot_wideBudget` | large `k`, one threshold for the window |
 | `k ≤ m`, `(size m)³ ≤ k` | (C, C) | `Cells/DupocCubeBudget.loeb_DupocBot_vs_DupocBot_cubeBudget` | large `k`, one threshold for the window; contains the rows above |
+| `k ≤ m`, `T·(size m)² ≤ k` | (C, C) | `Cells/DupocSquareBudget.loeb_DupocBot_vs_DupocBot_squareBudget` | ONE standard constant `T` (existential), large `k`; contains the rows above for large `k` |
 | any `k`, `m` | (C, C) or (D, D), on one hinge | `Cells/DupocRegimes.dich_DupocBot_twoBudgets`, `dupocHinge_comm` | every `k`, `m` |
 | `k ≤ size m` | (D, D) | `Cells/DupocRegimes.far_DupocBot_twoBudgets` | every `k` |
 
@@ -23,7 +24,7 @@ Each row has its transposed twin for CupodBot (`(C, C) ↔ (D, D)`), and the win
 template in `Outcome/Staggered.lean`. Three standard axioms, no `sorry`.
 
 **Open:** the hinge `DupocHinge k m` ("`DupocBot k` finds its guard within `k`") for
-`k^(1/3) < size m < k`.
+`√(k/T) < size m < k`, i.e. `size m < k < T·(size m)²`.
 
 ## 2. How the (C, C) windows are proved
 
@@ -43,13 +44,19 @@ Löb stays in ONE budget variable; necessitation (`Necessitation/`, ~90k generat
   the two comparisons and the bit length have QUADRATIC proofs (`Cells/QuadCompare`, `Cells/QuadLength`), and the
   two products are bounded at their own scale (`Cells/CubeBudget.length_mul_le`, `cube_scale_pow`). The cost is
   `S·(size m + 2)²`.
+* **The square window.** The cube spends one power of `size m` to absorb the constant `S`, which the window could
+  not mention: a formula that mentions `T` gets longer with `T`, and `S` is made of formula lengths. The way out:
+  the constant is DATA, not syntax. The window's constant is a variable `t` of ONE formula, the family at `T` is
+  that formula with the numeral of `T` for `t`, and in the model its instance is the `(k, T)`-instance of the one
+  formula (`Cells/SquareBudget.instB_pSq`). The proof steps are charged by the length of that formula: ONE `S` for
+  every `T` (`exists_sq_box`), and `T := 18·S + 1` is chosen after `S`. No constant had to be made explicit.
 
 A Löb theorem in two budget variables was NOT built and would be worse: its necessitation step would be paid in
 `size m` (degree 16 and up) instead of `size k`.
 
 ## 3. The bottlenecks
 
-Write `L := size m`. The gap is `k^(1/3) < L < k`.
+Write `L := size m`. The gap is `L < k < T·L²`.
 
 ### 3.1 From below: the cost of handling the numeral of `m`
 
@@ -59,14 +66,15 @@ whole cost is in specializing the family to the actual `m`:
 1. plugging in the numeral of `m`: linear in `L`, unavoidable (the guard contains it);
 2. proving that `m` is in the window: the family is only true for `m` in a window, so this cannot be skipped;
 3. the window cannot name its own cost: the cost is `S·L^e` with a constant `S` that depends on the family, so one
-   extra power of `L` absorbs it (`WideBudget.wide_cost_le`, `CubeBudget.cube_cost_le`).
+   extra power of `L` absorbs it (`WideBudget.wide_cost_le`, `CubeBudget.cube_cost_le`) — unless the constant is
+   passed as data (`SquareBudget.sq_cost_le`).
 
 | Version | Window | What it took / would take | Status |
 |---|---|---|---|
 | first | `L⁵ ≤ k` | comparisons and bit length cubic (`leCode` goes through an addition; `lengthEqCode` proves `0 < m/2` at each bit), products bounded at the scale of `m`, quartically | proved (`Cells/WideBudget`) |
-| **current** | `L³ ≤ k` | a quadratic comparison (`QuadCompare.exists_cmp_quad`: `≤` and `<` together, bit by bit); a quadratic length proof (`QuadLength.exists_lengthFact_proofs_quad`: three-variable rows, `1 ≤ ‖x‖` instead of `0 < x`, the successor of the length numeral as a closed fact); the products at their own scale (`‖a·b‖ ≤ ‖a‖ + ‖b‖`, `‖l‖² ≤ 3l`) | proved (`Cells/CubeBudget`) |
-| no extra power for the constant (choose a standard constant `T` with `T ≥ 2·S(T)`: `S` grows like `log T`) | about `T·L² ≤ k` | every `∃ S` of the kit made an explicit function of the formula lengths | not done |
-| floor of the method | about `L² ≲ k` | a bit recursion on a binary numeral has `L` steps, each writing a formula of about `L` symbols | an argument, not a theorem |
+| then | `L³ ≤ k` | a quadratic comparison (`QuadCompare.exists_cmp_quad`: `≤` and `<` together, bit by bit); a quadratic length proof (`QuadLength.exists_lengthFact_proofs_quad`: three-variable rows, `1 ≤ ‖x‖` instead of `0 < x`, the successor of the length numeral as a closed fact); the products at their own scale (`‖a·b‖ ≤ ‖a‖ + ‖b‖`, `‖l‖² ≤ 3l`) | proved (`Cells/CubeBudget`) |
+| **current** | `T·L² ≤ k` | no power spent on the constant: `T` is a variable of the family's formula, filled with a numeral, so `S` does not depend on `T`; `T := 18·S + 1` | proved (`Cells/SquareBudget`) |
+| floor of the method | about `L² ≲ k` — reached, up to the constant `T` | a bit recursion on a binary numeral has `L` steps, each writing a formula of about `L` symbols | an argument, not a theorem |
 | absolute floor | about `L ≲ k` | the guard has about `L` symbols | `far_DupocBot_twoBudgets` |
 
 The quadratic comparison alone would not have moved the window: the fifth power came from the products (as bounded)
@@ -93,7 +101,7 @@ values) but not their nature:
 | finding it certifies | that a search FAILS | that a search SUCCEEDS |
 | the statement | bounded consistency (Gödelian) | "I am provable within the budgets" (a Henkin sentence, Löbian) |
 | decided by `NoShortCon` | all 28 | no |
-| scale | a constant factor around `k` | a polynomial gap, `L` to `L³` |
+| scale | a constant factor around `k` | a polynomial gap, `L` to `L²` |
 
 That the hinge does not reduce to bounded consistency is a reading of the structure, not a theorem.
 
@@ -106,6 +114,8 @@ That the hinge does not reduce to bounded consistency is a reading of the struct
   numerals within `O(‖b‖²)`. `Cells/QuadLength`: the length fact within `O(‖m‖²)`; the proof steps of `WideBudget`
   at their linear cost (`exists_inst_step_lin`, `exists_mp_step_lin`), a three-variable theorem at three numerals
   (`exists_inst3`), `renN`.
+* `Cells/SquareBudget`: a standard constant passed to a family as a numeral in the instance vector (`stdNumA`,
+  `instB_pSq`) — the pattern for any window whose constant must dominate the cost of using the family.
 * `Cells/TwoBudget`: `inst2`, `ren` (a one-variable description read at a variable of the two-variable context),
   `qT2` and its instance and truth equations — two numerals in one guard.
 * `Cells/WideBudget`: `numVec` and one quantifier instantiated at a time, `fact2S`, the two proof steps with

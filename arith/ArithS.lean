@@ -149,6 +149,8 @@ import ArithS.Cells.QuadCompare
 import ArithS.Cells.QuadLength
 import ArithS.Cells.CubeBudget
 import ArithS.Cells.DupocCubeBudget
+import ArithS.Cells.SquareBudget
+import ArithS.Cells.DupocSquareBudget
 import ArithS.Cells.PrudentLoose
 import ArithS.Bridge.Neg
 import ArithS.Bridge.Agent

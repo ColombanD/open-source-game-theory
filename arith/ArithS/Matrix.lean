@@ -40,6 +40,8 @@ import ArithS.Cells.QuadCompare
 import ArithS.Cells.QuadLength
 import ArithS.Cells.CubeBudget
 import ArithS.Cells.DupocCubeBudget
+import ArithS.Cells.SquareBudget
+import ArithS.Cells.DupocSquareBudget
 import ArithS.Cells.FloorVerdicts
 import ArithS.Cells.JustSlot
 import ArithS.Cells.KhatCells
