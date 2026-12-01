@@ -1,11 +1,52 @@
 # Two budgets in PA-`S'`: DupocBot `k` × DupocBot `m`, and DupocBot `k` × CupodBot `m`
 
 *Record of 2026-11-27 … 2026-11-30 (branch `bounded-consistency`, commits `af13791`, `d8a952b`, `222cf11`,
-`ade553a`; §5 after them: `f977c0e`, `800aa6b`, `c5ceaca`, `0a2c22a`; then the square window). Post-submission work; none of it is a matrix cell — the ledger, the census and the two JSON exports are
+`ade553a`; §5 after them: `f977c0e`, `800aa6b`, `c5ceaca`, `0a2c22a`, `05de213`). Post-submission work; none of it is a matrix cell — the ledger, the census and the two JSON exports are
 unchanged.*
 
 Throughout, `k ≤ m` are the two budgets, `size m` is the bit length of `m`, and "for large `k`" means above an
 existential threshold. By symmetry of the pair the order of the players does not matter.
+
+## 0. At a glance (2026-12-01)
+
+`k` and `m` are the two budgets, `size m` the number of bits of `m`. "Large" means above a threshold that exists and
+is never quoted; `T` is one fixed constant, never quoted either. Theorem names are in §1 and §5.
+
+**Self-play, DupocBot `k` × DupocBot `m`, with `k ≤ m`** (the order of the players does not matter):
+
+| Budgets | Outcome | Status |
+|---|---|---|
+| `m = k` | (C, C) | proved, large `k` (the matrix cell) |
+| `T·(size m)² ≤ k` — `m` up to about `2^√(k/T)` | (C, C) | proved, large `k` |
+| `size m < k < T·(size m)²` | (C, C) or (D, D), never mixed | **open** — only the either/or is proved |
+| `k ≤ size m` — `m` at least about `2^k` | (D, D) | proved, every `k` |
+
+`NoShortCon` says nothing about the open row: it is a different kind of question (§3.3).
+
+**The red cell, DupocBot `k` × CupodBot `m`** (the order matters). At every pair the outcome is (C, C), (D, D) or
+(D, C), never (C, D); and `(k, m)` is (C, C) exactly when the swapped pair `(m, k)` is (D, D).
+
+| Budgets | Outcome | Status |
+|---|---|---|
+| `m ≤ size k` — Cupod tiny | (C, C) | proved, large `k` |
+| `size k < m`, and `m` well below `k` | (C, C) or (D, C); (C, C) expected | **open** |
+| `m < k`, both within `E·(size)²` of each other | (D, C) | proved **under `NoShortCon`**, large budgets, every constant `E` |
+| `m = k` | (D, C) | proved, every `k` (the red cell itself) |
+| `k < m`, both within `E·(size)²` of each other | (D, C) | proved **under `NoShortCon`** |
+| `size m < k`, and `k` well below `m` | (D, D) or (D, C); (D, D) expected | **open** |
+| `k ≤ size m` — Dupoc tiny | (D, D) | proved, large `m` |
+
+The either/or in the two open rows is itself proved only under `NoShortCon` (the smaller bot never sees through the
+larger one); without it those rows are only known to be one of the three outcomes.
+
+**What the open rows wait for:**
+
+| Open row | What would close it |
+|---|---|
+| self-play gap | (C, C) side: a proof shorter than a bit-by-bit recursion allows. (D, D) side: a lower bound on proof length; no method known. |
+| red cell, the "expected" rows | the polynomial upper bound on proofs of bounded consistency (Pudlák), mechanized: a real theorem, a large project |
+| red cell, where the (D, C) band ends | the exact proof length of bounded consistency — the open problem itself |
+| `NoShortCon` | still a hypothesis; it also decides the 28 floors of the matrix |
 
 ## 1. What is proved
 
