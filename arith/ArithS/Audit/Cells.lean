@@ -30,6 +30,7 @@ import ArithS.Cells.DupocCupodReduction
 import ArithS.Cells.QuadCompare
 import ArithS.Cells.DupocCubeBudget
 import ArithS.Cells.DupocSquareBudget
+import ArithS.Cells.ReflBudget
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1596,5 +1597,32 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms loeb_DupocBot_squareBudget_core
 #print axioms loeb_DupocBot_vs_DupocBot_squareBudget
 #print axioms loeb_CupodBot_vs_CupodBot_squareBudget
+
+
+-- THE REFLECTION FAMILY (Cells/ReflKit, ReflFamily, ReflBudget, 2026-12-02): DupocBot k against CupodBot m, the
+-- Löb argument given reflection at Cupod's level. Unconditional, in every model; necessitation unchanged (one
+-- use of `boundedInnerNec_sixteen` at a padded sentence).
+#print axioms subst_quote_fact1S
+#print axioms lMap_swap_Box_g
+#print axioms exists_lengthFact_proofs_quad'
+#print axioms exists_mulFact_small
+#print axioms nec_cost_le
+#print axioms eventuallyFits_quad
+#print axioms eval_chi_iff
+#print axioms exists_use_chi
+#print axioms tact_zThm
+#print axioms exists_inst6
+#print axioms exists_wrap_chi
+#print axioms instB_pRefl
+#print axioms eval_pRefl_iff
+#print axioms exists_reflBoxes
+#print axioms eval_qCD_iff
+#print axioms eval_qCDT_iff
+#print axioms guardCode_DCT
+#print axioms not_qCD_of_found
+#print axioms qDC_of_not_box
+#print axioms reflBoxes_lenBox
+#print axioms loebSoundOn_refl
+#print axioms found_refl
 
 end ArithS

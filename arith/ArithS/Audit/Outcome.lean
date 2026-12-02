@@ -21,6 +21,7 @@ import ArithS.Outcome.Matrix.WaryBot
 import ArithS.Outcome.Floors
 import ArithS.Outcome.NoShortCon
 import ArithS.Outcome.NoShortConBand
+import ArithS.Outcome.ShortReflection
 import ArithS.Outcome.Staggered
 
 /-!
@@ -278,5 +279,15 @@ namespace ArithS
 #print axioms noShortCon_DupocBot_vs_CupodBot_band
 #print axioms noShortCon_staggered_DupocBot_vs_CupodBot_shift
 #print axioms noShortCon_staggered_DupocBot_shift_vs_CupodBot
+
+
+-- DUPOCBOT k × CUPODBOT m FAR BELOW THE DIAGONAL, UNDER `ShortReflection` (Outcome/ShortReflection, 2026-12-02):
+-- a polynomial region for (C, C) and its mirror (D, D). `ShortReflection` is a HYPOTHESIS, never an axiom.
+#print axioms refl_cost_fits
+#print axioms shortReflection_dupocSees
+#print axioms shortReflection_DupocBot_vs_CupodBot_CC
+#print axioms shortReflection_DupocBot_vs_CupodBot_DD
+#print axioms shortReflection_staggered_DupocBot_vs_CupodBot
+#print axioms shortReflection_staggered_DupocBot_small_vs_CupodBot
 
 end ArithS

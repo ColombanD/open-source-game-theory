@@ -29,22 +29,27 @@ is never quoted; `T` is one fixed constant, never quoted either. Theorem names a
 | Budgets | Outcome | Status |
 |---|---|---|
 | `m ≤ size k` — Cupod tiny | (C, C) | proved, large `k` |
-| `size k < m`, and `m` well below `k` | (C, C) or (D, C); (C, C) expected | **open** |
+| `size k < m`, and `c·size m ≤ size k` (about `m^c ≤ k`) | (C, C) | proved **under `ShortReflection`**, large `k` (2026-12-02) |
+| `m < k`, between that and the band | (C, C) or (D, C) | **open** |
 | `m < k`, both within `E·(size)²` of each other | (D, C) | proved **under `NoShortCon`**, large budgets, every constant `E` |
 | `m = k` | (D, C) | proved, every `k` (the red cell itself) |
 | `k < m`, both within `E·(size)²` of each other | (D, C) | proved **under `NoShortCon`** |
-| `size m < k`, and `k` well below `m` | (D, D) or (D, C); (D, D) expected | **open** |
+| `k < m`, between the band and the next row | (D, D) or (D, C) | **open** |
+| `size m < k`, and `c·size k ≤ size m` | (D, D) | proved **under `ShortReflection`**, large `m` |
 | `k ≤ size m` — Dupoc tiny | (D, D) | proved, large `m` |
 
 The either/or in the two open rows is itself proved only under `NoShortCon` (the smaller bot never sees through the
-larger one); without it those rows are only known to be one of the three outcomes.
+larger one); without it those rows are only known to be one of the three outcomes. `ShortReflection` is a second
+named hypothesis, of a different status: not an open problem but a theorem of the literature in kind (polynomial
+proofs of bounded reflection, by partial truth predicates), not mechanized and not checked for our calculus (§5.5).
 
 **What the open rows wait for:**
 
 | Open row | What would close it |
 |---|---|
 | self-play gap | (C, C) side: a proof shorter than a bit-by-bit recursion allows. (D, D) side: a lower bound on proof length; no method known. |
-| red cell, the "expected" rows | the polynomial upper bound on proofs of bounded consistency (Pudlák), mechanized: a real theorem, a large project |
+| red cell, the two rows under `ShortReflection` | the hypothesis itself: bounded reflection at Cupod's level with a polynomial proof — Pudlák's method, a from-scratch development of 12–16 thousand lines (`RED_CELL_UPPER_BOUND_SCOPE.md`, stage B). The Löb half is done. |
+| red cell, the two open rows next to them | the exact exponents: where `m^c ≤ k` can be relaxed to, and where the band ends |
 | red cell, where the (D, C) band ends | the exact proof length of bounded consistency — the open problem itself |
 | `NoShortCon` | still a hypothesis; it also decides the 28 floors of the matrix |
 
@@ -249,7 +254,7 @@ instantiations and one modus ponens, linear in the bit length. `NoShortCon` itse
 | Budgets | Outcome | Why | Status |
 |---|---|---|---|
 | `m ≤ size k` | (C, C) | symbol counting, certified by Dupoc | proved |
-| `size k < m ≪ k` | (C, C) expected | Dupoc proves "Cupod's search fails" by a short proof of consistency at level `m` | by §5.2 this IS the polynomial UPPER bound on proofs of bounded consistency (Pudlák), for Cupod's guard; not mechanized |
+| `size k < m ≪ k` | (C, C) expected | Dupoc proves "Cupod's search fails": reflection at level `m` (a short proof exists by Pudlák's method) PLUS a Löb argument, because Cupod's guard is false only if Dupoc itself succeeds | not mechanized; scoped in `RED_CELL_UPPER_BOUND_SCOPE.md` (the upper bound alone does not suffice — corrected 2026-12-01) |
 | `m` within `E·(size)²` of `k` | (D, C) | neither can certify the other's failure | `m = k` proved; the band proved under `NoShortCon` (§5.3) |
 | `size m < k ≪ m` | (D, D) expected | mirror image of the second row | as the second row |
 | `k ≤ size m` | (D, D) | mirror image | proved |
@@ -259,3 +264,30 @@ That is exactly "does `TAct` prove the consistency of length-`m` proofs within `
 length of bounded consistency, with its constant: the band of §5.3 has width `(size)²` because that is the margin
 `NoShortCon` states; where it really ends (`k = 2m`? `k = m^{1+ε}`?) is the open problem itself, not a gap of the
 mechanization.
+
+### 5.5 The polynomial region, under `ShortReflection` (2026-12-02)
+
+`Cells/{ReflKit,ReflFamily,ReflBudget}`, `Outcome/ShortReflection`; the plan and its correction are in
+`RED_CELL_UPPER_BOUND_SCOPE.md`.
+
+| Statement | Theorem | Hypothesis |
+|---|---|---|
+| the reflection family is found for all large `k` (the Löb argument, in every model) | `Cells/ReflBudget.found_refl` | none |
+| (C, C) for large `k` and `c·size m ≤ size k` | `Outcome/ShortReflection.shortReflection_DupocBot_vs_CupodBot_CC` | `ShortReflection e` |
+| (D, D) for large `m` and `c·size k ≤ size m` | `shortReflection_DupocBot_vs_CupodBot_DD` | `ShortReflection e` |
+| the same on the outcome template | `shortReflection_staggered_…` (two) | `ShortReflection e` |
+
+**Why reflection alone was not enough.** Dupoc's guard `A` and Cupod's guard `G` satisfy `A ↔ ¬□_m G` and
+`G ↔ ¬□_k A`. "Proofs of length `≤ m` are sound" gives `□_m G → G`, which does not refute `□_m G`: `G` is false only
+if Dupoc itself succeeds. It gives `□_k A → ¬G → ¬□_m G → A`: a Löb premise.
+
+**The device.** The Löb premise must hold in every model, where nothing produces a proof of the reflection
+instance at a nonstandard `m`. So the family ASSUMES that the instance holds and that it has a short proof; the
+second assumption is a box, which the searcher must cut by inner necessitation — and the one in the code works at
+the budget `‖n‖³` of a one-variable sentence. Its variable becomes PADDING: a number `n` of which only the bit
+length matters, tied to `m` by `r·‖m‖ ≤ ‖‖n‖‖`. Necessitation is used once, unchanged.
+
+**The hypothesis.** `ShortReflection e`: `TAct` proves, within `C·(L + 1)^e`, reflection for Cupod's guard at
+every Cupod budget `m ≤ L` (every Dupoc budget). True, and a theorem of `TAct` for each `L`; only the length is
+assumed. A hypothesis of each theorem, never an axiom.
+
