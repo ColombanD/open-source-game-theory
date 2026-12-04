@@ -19,6 +19,10 @@ import ArithS.Outcome.Matrix.PrudentBot
 import ArithS.Outcome.Matrix.TitForTatBot
 import ArithS.Outcome.Matrix.WaryBot
 import ArithS.Outcome.Floors
+import ArithS.Outcome.NoShortCon
+import ArithS.Outcome.NoShortConBand
+import ArithS.Outcome.ShortReflection
+import ArithS.Outcome.Staggered
 
 /-!
 # ArithS.Audit.Outcome — the census of the outcome layer
@@ -200,5 +204,90 @@ namespace ArithS
 #print axioms outcome_DIMDID_vs_DIMDID
 #print axioms outcome_DIMDID_vs_DupocBot_floor
 #print axioms outcome_DIMDID_vs_PrudentBot_floor
+
+-- ALL 28 FLOORS, CONDITIONAL ON ONE PROPOSITION (Outcome/NoShortCon, 2026-11-23/24): `NoShortCon` is a
+-- HYPOTHESIS of each theorem (open; never an axiom), so the three standard axioms are still all that is printed.
+#print axioms NoShortCon.hinge_not_found
+#print axioms noShortCon_DupocBot_vs_DBot
+#print axioms noShortCon_DupocBot_vs_EBot
+#print axioms noShortCon_DupocBot_vs_CupodTrollBot
+#print axioms noShortCon_CIMCIC_vs_DBot
+#print axioms noShortCon_CIMCIC_vs_EBot
+#print axioms noShortCon_CIMCIC_vs_CupodTrollBot
+#print axioms noShortCon_DupocTrollBot_vs_CIMCIC
+#print axioms noShortCon_CIMCIC_vs_CupodBot
+#print axioms noShortCon_DIMDID_vs_DupocBot
+#print axioms NoShortCon.two_hinges_not_found
+#print axioms noShortCon_JustBot_vs_DBot
+#print axioms noShortCon_JustBot_vs_EBot
+#print axioms noShortCon_JustBot_vs_CupodTrollBot
+#print axioms noShortCon_GuardianBot_vs_CIMCIC
+#print axioms noShortCon_GuardianBot_vs_DupocBot
+#print axioms noShortCon_GuardianBot_vs_JustBot
+#print axioms noShortCon_WaryBot_vs_DupocBot
+#print axioms noShortCon_WaryBot_vs_JustBot
+#print axioms noShortCon_JustBot_vs_CupodBot
+#print axioms noShortCon_PrudentBot_vs_DupocBot
+#print axioms noShortCon_PrudentBot_vs_PrudentBot
+#print axioms noShortCon_JustBot_vs_PrudentBot
+#print axioms noShortCon_CIMCIC_vs_PrudentBot
+#print axioms noShortCon_PrudentBot_vs_EBot
+#print axioms noShortCon_GuardianBot_vs_PrudentBot
+#print axioms noShortCon_WaryBot_vs_PrudentBot
+#print axioms noShortCon_CupodBot_vs_PrudentBot
+#print axioms noShortCon_PrudentBot_vs_CupodBot
+#print axioms noShortCon_DIMDID_vs_PrudentBot
+
+
+-- OUTCOMES AT TWO DIFFERENT BUDGETS (Outcome/Staggered, 2026-11-27): not cells, outside the census.
+#print axioms staggered_DupocBot_vs_DupocBot_double
+#print axioms staggered_CupodBot_vs_CupodBot_double
+
+#print axioms staggered_DupocBot_vs_DupocBot_window
+#print axioms staggered_DupocBot_window_vs_DupocBot
+#print axioms staggered_CupodBot_vs_CupodBot_window
+
+#print axioms staggered_DupocBot_vs_DupocBot_wide
+#print axioms staggered_DupocBot_wide_vs_DupocBot
+#print axioms staggered_CupodBot_vs_CupodBot_wide
+
+#print axioms staggered_DupocBot_vs_DupocBot_cube
+#print axioms staggered_DupocBot_cube_vs_DupocBot
+#print axioms staggered_CupodBot_vs_CupodBot_cube
+
+#print axioms staggered_DupocBot_vs_DupocBot_square
+#print axioms staggered_DupocBot_square_vs_DupocBot
+#print axioms staggered_CupodBot_vs_CupodBot_square
+
+#print axioms staggered_DupocBot_vs_DupocBot_far
+#print axioms staggered_CupodBot_vs_CupodBot_far
+
+#print axioms staggered_DupocBot_vs_CupodBot_tinyCupod
+#print axioms staggered_DupocBot_tiny_vs_CupodBot
+
+
+-- DUPOCBOT k × CUPODBOT m NEAR THE DIAGONAL, UNDER `NoShortCon` (Outcome/NoShortConBand, 2026-11-30): the bridge
+-- from the two-budget consistency sentence to `conBelow` (one quadratic comparison of numerals), then the band.
+-- `NoShortCon` is a HYPOTHESIS of the last six, never an axiom.
+#print axioms tact_bridge
+#print axioms exists_bridge_box
+#print axioms hinge_reduces_to_conBelow_DupocBot_vs_CupodBot
+#print axioms NoShortCon.not_dupocSees_near
+#print axioms noShortCon_DupocBot_blind_below
+#print axioms noShortCon_CupodBot_blind_below
+#print axioms noShortCon_DupocBot_vs_CupodBot_order
+#print axioms noShortCon_DupocBot_vs_CupodBot_band
+#print axioms noShortCon_staggered_DupocBot_vs_CupodBot_shift
+#print axioms noShortCon_staggered_DupocBot_shift_vs_CupodBot
+
+
+-- DUPOCBOT k × CUPODBOT m FAR BELOW THE DIAGONAL, UNDER `ShortReflection` (Outcome/ShortReflection, 2026-12-02):
+-- a polynomial region for (C, C) and its mirror (D, D). `ShortReflection` is a HYPOTHESIS, never an axiom.
+#print axioms refl_cost_fits
+#print axioms shortReflection_dupocSees
+#print axioms shortReflection_DupocBot_vs_CupodBot_CC
+#print axioms shortReflection_DupocBot_vs_CupodBot_DD
+#print axioms shortReflection_staggered_DupocBot_vs_CupodBot
+#print axioms shortReflection_staggered_DupocBot_small_vs_CupodBot
 
 end ArithS
