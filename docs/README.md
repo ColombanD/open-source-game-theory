@@ -10,6 +10,7 @@ say *why*. Names are stable; older notes cite each other by name.
 | Note | What it holds |
 |---|---|
 | [`SPRIME_DESIGN_RATIONALE.md`](notes/SPRIME_DESIGN_RATIONALE.md) | The trusted base of PA-`S'`: the ten definitions a reader accepts by eye, and the one design choice behind each. Read first. |
+| [`MAIS_MAP.md`](notes/MAIS_MAP.md) | PA-`S'` in the vocabulary of the MAIS agenda "Quantitative bounded Löb": which object here is which object there, what is proved, what is not, problem by problem. For an outside reader. |
 | [`ARITHMETIZED_S_RESULTS.md`](notes/ARITHMETIZED_S_RESULTS.md) | What `arith/` proves: PBLT, bounded inner necessitation, the matrix, the floors, the flips. |
 | [`ROUTE_B_SCOPE.md`](notes/ROUTE_B_SCOPE.md) | The cell-by-cell programme (route B): methods per cell class, route (c) for budget-carrying snapshots, what is deliberately out of scope (LegibleBot, OptimBot, WaryBot's floors). |
 | [`ROUTE_B_CENSUS.md`](notes/ROUTE_B_CENSUS.md) | The ledger over the engine's census rows: stated / agree / flip / floor / excluded, cell by cell. |
