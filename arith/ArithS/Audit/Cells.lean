@@ -16,6 +16,21 @@ import ArithS.Cells.SelfDual
 import ArithS.Cells.TrollReduction
 import ArithS.Cells.ConReduction
 import ArithS.Cells.NestedReduction
+import ArithS.Cells.OffLadderReductions
+import ArithS.Cells.DupocDouble
+import ArithS.Cells.TwoBudget
+import ArithS.Cells.DupocTwoBudget
+import ArithS.Cells.WideBudget
+import ArithS.Cells.DupocWideBudget
+import ArithS.Cells.DupocRegimes
+import ArithS.Cells.DupocCupodRegimes
+import ArithS.Cells.GuardLength
+import ArithS.Cells.DupocCupodFar
+import ArithS.Cells.DupocCupodReduction
+import ArithS.Cells.QuadCompare
+import ArithS.Cells.DupocCubeBudget
+import ArithS.Cells.DupocSquareBudget
+import ArithS.Cells.ReflBudget
 import ArithS.Bridge.Agent
 import ArithS.Eval.TauCheck
 import ArithS.Cells.JustSlot
@@ -1209,6 +1224,51 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms hinge_reduces_to_bounded_consistency_DupocBot_vs_DIMDID
 #print axioms hinge_reduces_to_literal_consistency_DupocBot_vs_CupodTrollBot
 
+-- THE SAME REDUCTION OFF THE LADDER (Cells/OffLadderReductions, 2026-11-24): the twelve hinges of the nine floors
+-- with JustBot, GuardianBot and WaryBot.
+#print axioms hinge_SV_described_eq
+#print axioms hinge_con_reduction_atom_vs_SV
+#print axioms hinge_con_reduction_negAtom_vs_SV
+#print axioms hinge_JustBot_described_eq
+#print axioms hinge_con_reduction_Just_vs_SV
+#print axioms hinge_con_reduction_Just_vs_SM
+#print axioms hinge_con_reduction_atom_vs_SM
+#print axioms hinge_con_reduction_negAtom_vs_SM
+#print axioms hinge_con_reduction_Just_vs_closed
+#print axioms hinge_reduces_to_bounded_consistency_DupocBot_vs_GuardianBot
+#print axioms hinge_reduces_to_bounded_consistency_CIMCIC_vs_GuardianBot
+#print axioms hinge_reduces_to_bounded_consistency_WaryBot_vs_DupocBot
+#print axioms hinge_reduces_to_bounded_consistency_DupocBot_vs_WaryBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_GuardianBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_WaryBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_CupodBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_CupodTrollBot
+#print axioms hinge_reduces_to_bounded_consistency_CupodBot_vs_JustBot
+#print axioms hinge_reduces_to_bounded_consistency_WaryBot_vs_JustBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_DBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_EBot
+-- … and the thirteen hinges of the ten floors with PrudentBot (described above `KP`).
+#print axioms prudence_found_of_prudent_C
+#print axioms prudence_con_reduction_vs_SV
+#print axioms hinge_con_reduction_of_prudence_vs_SV
+#print axioms hinge_con_reduction_Po_vs_SV
+#print axioms hinge_con_reduction_SV_vs_Prudent
+#print axioms exists_not_found_of_prudent_ne_C
+#print axioms exists_not_found_of_prudentT_ne_D
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_DupocBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_CIMCIC
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_GuardianBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_WaryBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_CupodBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_DIMDID
+#print axioms hinge_reduces_to_bounded_consistency_WaryBot_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_CupodBot_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_DIMDID_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_GuardianBot_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_EBot
+#print axioms hinge_reduces_to_bounded_consistency_PrudentBot_vs_PrudentBot
+#print axioms hinge_reduces_to_bounded_consistency_JustBot_vs_PrudentBot
+
 -- THE SECOND REDUCTION (Cells/FloorReductions, 2026-11-05) — the hinge of Dupoc × EBot is inter-reducible with the
 -- SAME bounded-consistency instance as Dupoc × DBot (`σ_k` = Dupoc's guard against `.bot DefectBot`): EBot's cooperation
 -- passes its first rung, so `σ_k` (or its τ-twin) was not found (`tact_rEB_imp_negTwin`, cost `k + C₀ + C₁·size k`);
@@ -1331,5 +1391,238 @@ example : ∀ k : ℕ, EvalGraph 2 (Dupoc k) (Cupod k) (Dupoc k) 1 ∧ EvalGraph
 #print axioms outcomeAtA_transpose_of_transposableP
 #print axioms outcomeSpecA_transpose_of_transposableP
 #print axioms opposite_of_plays_transpose_of_transposableP
+
+
+-- TWO DIFFERENT BUDGETS (Cells/DupocDouble, 2026-11-27): DupocBot `k` × DupocBot `2k` = (C, C) and its
+-- transposition, by Löb at the smaller budget; the doubled description term and the two-searcher family.
+#print axioms termSubst_tower_dbl
+#print axioms hX_SVd
+#print axioms desc_SVd
+#print axioms descT_SVd
+#print axioms pQQ_boxes_V
+#print axioms loebSound_pQQ_of
+#print axioms guardCode_DuDb
+#print axioms guardCode_DbDu
+#print axioms guardCode_DuDbT
+#print axioms guardCode_DbDuT
+#print axioms DuDb_plays_V
+#print axioms loebSound_pDuDb
+#print axioms loeb_DupocBot_double_core
+#print axioms loeb_DupocBot_vs_DupocBot_double
+#print axioms loeb_CupodBot_vs_CupodBot_double
+
+
+-- TWO INDEPENDENT BUDGETS (Cells/TwoBudget + Cells/DupocTwoBudget, 2026-11-29): the second budget `m` is
+-- universally quantified INSIDE the family over the window `k ≤ m ≤ 2k`; Löb stays in the one variable `k`
+-- (`family_found_poly`, a polynomial slack), the bots instantiate the quantifier at `binNumeral m` and cut the
+-- window away by the short numeral comparisons of `Necessitation/NumSteps`. Necessitation is used unchanged.
+#print axioms instB_all
+#print axioms substs1_mid
+#print axioms termSubst_ren_one
+#print axioms termSubst_ren_zero
+#print axioms inst2_quote_wLo
+#print axioms inst2_quote_wHi
+#print axioms exists_window_proofs
+#print axioms window_box_V
+#print axioms exists_window_box
+#print axioms eval_pWin_iff
+#print axioms guardCode_qT2_eq_inst2
+#print axioms guardCode_qT2_swap_eq_inst2
+#print axioms eval_qT2_plays_opp_self
+#print axioms exists_fourBoxes
+#print axioms loebSoundPoly_pWW_of
+#print axioms found_pWW
+#print axioms guardCode_DuKM
+#print axioms guardCode_DuMK
+#print axioms guardCode_DuKMT
+#print axioms guardCode_DuMKT
+#print axioms DuKM_plays_V
+#print axioms loeb_DupocBot_twoBudget_core
+#print axioms loeb_DupocBot_vs_DupocBot_twoBudget
+#print axioms loeb_CupodBot_vs_CupodBot_twoBudget
+
+
+-- THE WIDE TWO-BUDGET WINDOW (Cells/WideBudget + Cells/DupocWideBudget, 2026-11-30): `k ≤ m` and `‖m‖⁵ ≤ k`.
+-- The family quantifies `m` and four auxiliary values and spells the window out as six closed numeral facts
+-- (≤, bit length, three products), each of the shape the provers of `Assembly/NumeralCompare` deliver; the
+-- Löb premise is taken at half the budget (`HalfFits`). Necessitation is used unchanged.
+#print axioms subst_numVec_all
+#print axioms substs1_numVec
+#print axioms inst_step
+#print axioms subst_quote_fact2S
+#print axioms termSubst_bvar_numVec
+#print axioms termSubst_mulVarT_numVec
+#print axioms exists_inst_step
+#print axioms exists_mp_step
+#print axioms inst_wA1
+#print axioms inst_wA2
+#print axioms inst_wA3
+#print axioms inst_wA4
+#print axioms inst_wA5
+#print axioms inst_wA6
+#print axioms inst_wR
+#print axioms exists_wide_box
+#print axioms eval_pWide_iff
+#print axioms lMap_swap_pWide
+#print axioms exists_fourBoxesWide
+#print axioms wide_cost_le
+#print axioms fourBoxesWide_lenBox
+#print axioms loebSoundOn_pWide_of
+#print axioms found_pWide
+#print axioms loeb_DupocBot_wideBudget_core
+#print axioms loeb_DupocBot_vs_DupocBot_wideBudget
+#print axioms loeb_CupodBot_vs_CupodBot_wideBudget
+
+
+-- DUPOCBOT AT TWO BUDGETS, THE REST OF THE PICTURE (Cells/DupocRegimes, 2026-11-30): no Löb, no threshold. The
+-- dichotomy at every pair of budgets (found ⇒ (C, C), not found ⇒ (D, D); one hinge), and the far-apart regime
+-- `k ≤ size m` ⇒ (D, D) by symbol counting. CupodBot transposed.
+#print axioms size_canonical_le_formulaLenMeta_sentenceAtC_opp
+#print axioms oppSelf_guard_not_found_of_long
+#print axioms opp_plays_of_found
+#print axioms dich_DupocBot_twoBudgets
+#print axioms DupocBot_twoBudgets_never_mixed
+#print axioms dupocHinge_comm
+#print axioms far_DupocBot_twoBudgets
+#print axioms dich_CupodBot_twoBudgets
+#print axioms far_CupodBot_twoBudgets
+
+
+-- DUPOCBOT k × CUPODBOT m, THE RED CELL AT TWO BUDGETS (Cells/DupocCupodRegimes, GuardLength, DupocCupodFar,
+-- 2026-11-30). Three cases on two hinges at every pair (soundness), the (k, m) ↔ (m, k) duality (transposition),
+-- and the two extreme regimes by the POSITIVE method: "a guard is at least as long as the description it writes"
+-- in every model, hence a theorem of TAct the big bot instantiates. No Löb.
+#print axioms not_dupocSees_and_cupodSees
+#print axioms tri_DupocBot_vs_CupodBot
+#print axioms DupocBot_vs_CupodBot_never_CD
+#print axioms dupocSees_iff_cupodSees_swap
+#print axioms not_dupocSees_self
+#print axioms not_dupocSees_both
+#print axioms not_cupodSees_of_tiny
+#print axioms not_dupocSees_of_tiny
+#print axioms termLen_nth_le_termSubst
+#print axioms termLen_nth_le_formulaLen_subst
+#print axioms FOccB_template_plays_opp
+#print axioms length_le_termLen_binNumeral
+#print axioms length_lt_termLen_codeTerm_pSearch
+#print axioms formulaLen_le_of_lenBoxUnbounded
+#print axioms oppGuard_not_found_V
+#print axioms SV_else_V
+#print axioms guardCode_DC
+#print axioms tact_proves_pFar
+#print axioms exists_far_box
+#print axioms exists_pFar_instance
+#print axioms exists_dupocSees_V
+#print axioms dupocSees_of_tiny_cupod
+#print axioms far_DupocBot_vs_CupodBot_CC
+#print axioms far_DupocBot_vs_CupodBot_DD
+
+
+-- DUPOCBOT k × CUPODBOT m: THE HINGE IS BOUNDED CONSISTENCY AT THE OTHER BUDGET (Cells/DupocCupodReduction,
+-- 2026-11-30). Both directions, every pair of budgets, linear overhead in the two bit lengths; and one direction to
+-- literal consistency.
+#print axioms eval_box2_iff
+#print axioms guardCode_CD
+#print axioms guardCode_CDT
+#print axioms tact_qDC_imp_negTwin2
+#print axioms tact_conjTwin2_imp_qDC
+#print axioms exists_transfer2
+#print axioms negTwin2_true_iff
+#print axioms conjTwin2_true_iff
+#print axioms hinge_reduces_to_bounded_consistency_DupocBot_vs_CupodBot
+#print axioms bounded_consistency_reduces_to_hinge_DupocBot_vs_CupodBot
+#print axioms eval_con2_iff
+#print axioms tact_qDC_imp_con2
+#print axioms con2_true_iff
+#print axioms hinge_reduces_to_literal_consistency_DupocBot_vs_CupodBot
+
+
+-- A COMPARISON OF BINARY NUMERALS HAS A QUADRATIC PROOF (Cells/QuadCompare, 2026-11-30): `≤` and `<` together, by
+-- the recursion on the bits of both numerals; eight doubling rows, each a theorem of `TAct` by completeness.
+#print axioms tact_row
+#print axioms row_L1
+#print axioms row_L2
+#print axioms row_L3
+#print axioms row_L4
+#print axioms row_T1
+#print axioms row_T2
+#print axioms row_T3
+#print axioms row_T4
+#print axioms exists_cmp_steps
+#print axioms cmp_quad_aux
+#print axioms exists_cmp_quad
+#print axioms exists_leFact_proofs_quad
+
+
+-- THE BIT LENGTH OF A NUMERAL HAS A QUADRATIC PROOF (Cells/QuadLength, 2026-11-30): two three-variable rows by
+-- completeness, the successor of the length numeral as a closed fact of its own.
+#print axioms termSubst_renN_numVec
+#print axioms tact_lenRow
+#print axioms row_lenE
+#print axioms row_lenO
+#print axioms exists_inst_step_lin
+#print axioms exists_mp_step_lin
+#print axioms exists_inst3
+#print axioms exists_len_step
+#print axioms exists_len_steps
+#print axioms len_quad_aux
+#print axioms exists_lengthFact_proofs_quad
+
+-- THE CUBE WINDOW `‖m‖³ ≤ k` (Cells/CubeBudget, Cells/DupocCubeBudget, 2026-11-30): the wide window with the
+-- quadratic comparison, the quadratic length proof and the products bounded at their own scale.
+#print axioms length_mul_le
+#print axioms cube_scale_pow
+#print axioms exists_cube_box
+#print axioms eval_pCube_iff
+#print axioms exists_fourBoxesCube
+#print axioms cube_cost_le
+#print axioms fourBoxesCube_lenBox
+#print axioms loebSoundOn_pCube_of
+#print axioms found_pCube
+#print axioms loeb_DupocBot_cubeBudget_core
+#print axioms loeb_DupocBot_vs_DupocBot_cubeBudget
+#print axioms loeb_CupodBot_vs_CupodBot_cubeBudget
+
+-- THE SQUARE WINDOW `T·‖m‖² ≤ k` (Cells/SquareBudget, Cells/DupocSquareBudget, 2026-11-30): the constant of the
+-- window is a VARIABLE of one formula, filled with a numeral; the cost constant does not depend on it.
+#print axioms termSubst_stdNumA
+#print axioms instB_pSq
+#print axioms exists_sq_box
+#print axioms eval_pSq_iff
+#print axioms exists_fourBoxesSq
+#print axioms sq_cost_le
+#print axioms fourBoxesSq_lenBox
+#print axioms loebSoundOn_pSq_of
+#print axioms found_pSq
+#print axioms loeb_DupocBot_squareBudget_core
+#print axioms loeb_DupocBot_vs_DupocBot_squareBudget
+#print axioms loeb_CupodBot_vs_CupodBot_squareBudget
+
+
+-- THE REFLECTION FAMILY (Cells/ReflKit, ReflFamily, ReflBudget, 2026-12-02): DupocBot k against CupodBot m, the
+-- Löb argument given reflection at Cupod's level. Unconditional, in every model; necessitation unchanged (one
+-- use of `boundedInnerNec_sixteen` at a padded sentence).
+#print axioms subst_quote_fact1S
+#print axioms lMap_swap_Box_g
+#print axioms exists_lengthFact_proofs_quad'
+#print axioms exists_mulFact_small
+#print axioms nec_cost_le
+#print axioms eventuallyFits_quad
+#print axioms eval_chi_iff
+#print axioms exists_use_chi
+#print axioms tact_zThm
+#print axioms exists_inst6
+#print axioms exists_wrap_chi
+#print axioms instB_pRefl
+#print axioms eval_pRefl_iff
+#print axioms exists_reflBoxes
+#print axioms eval_qCD_iff
+#print axioms eval_qCDT_iff
+#print axioms guardCode_DCT
+#print axioms not_qCD_of_found
+#print axioms qDC_of_not_box
+#print axioms reflBoxes_lenBox
+#print axioms loebSoundOn_refl
+#print axioms found_refl
 
 end ArithS

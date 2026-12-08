@@ -21,6 +21,9 @@ say *why*. Names are stable; older notes cite each other by name.
 | [`PROVABILITY_NOTATION.md`](notes/PROVABILITY_NOTATION.md) | `⊢_k`, `⊨`, meta: the three levels and the three negations, fixed for the paper. |
 | [`ARITH_DEAD_CODE_AUDIT.md`](notes/ARITH_DEAD_CODE_AUDIT.md) | The reachability audits of `arith/` (September and October 2026): method, the tool, what was pruned and why. |
 | [`MERGE_CROSSROAD.md`](notes/MERGE_CROSSROAD.md) | Why a rule bridge `S → S'` is impossible at polynomial budgets, and why cells are re-proved instead. |
+| [`BOUNDED_CONSISTENCY_ROADMAP.md`](notes/BOUNDED_CONSISTENCY_ROADMAP.md) | Post-submission bonus work: the plan for attacking the one question the floors reduce to, its obstacles, and what each phase leaves behind. |
+| [`TWO_BUDGETS.md`](notes/TWO_BUDGETS.md) | Two budgets: DupocBot `k` × DupocBot `m` (the `(C, C)` windows up to `T·(size m)² ≤ k`, the dichotomy at every pair, the far `(D, D)` regime) and DupocBot `k` × CupodBot `m` (three cases, the extreme regimes, the `(D, C)` band under `NoShortCon`); §0 is the picture at a glance. |
+| [`RED_CELL_UPPER_BOUND_SCOPE.md`](notes/RED_CELL_UPPER_BOUND_SCOPE.md) | The scope of the `(C, C)` region of DupocBot `k` × CupodBot `m` for `m` well below `k` (2026-12-01): a Löb argument on the existing kit — stage A, DONE 2026-12-02, the region proved under the hypothesis `ShortReflection` — plus bounded reflection with a polynomial proof (stage B: Pudlák's method, nothing for it in Foundation, not started). |
 
 ## Archive — decisions that still shape the code
 
@@ -50,6 +53,7 @@ The code these describe is in git history at commit `3f99464`.
 
 ## Readings
 
-[`readings/`](readings/): reading notes on Critch's bots, on robust program equilibria, and on the
+[`readings/`](readings/): reading notes on Critch's bots, on robust program equilibria, on the length of
+proofs of finite consistency statements (`PUDLAK_FINITE_CONSISTENCY.md`), and on the
 tournament bots, with the tournament results (`.scm`). The engine's golden outcome inventories stay in
 `engine/PrisonersDilemma/Research/Data/`.
